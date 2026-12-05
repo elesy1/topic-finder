@@ -91,6 +91,18 @@ def strip_html(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+TEASER_RE = re.compile(r"link for teaser title:\s*\S+", re.I)
+READMORE_RE = re.compile(r"\bread more\b\s*\.*", re.I)
+
+
+def clean_summary(s: str, limit: int = 140) -> str:
+    """피드 요약에서 사이트 장치 문구를 덜어낸다."""
+    s = TEASER_RE.sub(" ", s)
+    s = READMORE_RE.sub(" ", s)
+    s = re.sub(r"\s+", " ", s).strip(" .·|-")
+    return s[:limit].strip()
+
+
 def http_get(url: str) -> requests.Response | None:
     """UA 를 바꿔가며 최대 2회 시도. 200 이 아니면 None."""
     for ua in UAS:
@@ -137,7 +149,8 @@ def parse_feed(url: str, source_name: str, limit: int = 8) -> list[dict]:
             it.findtext("description")
             or it.findtext("{http://purl.org/rss/1.0/modules/content/}encoded")
             or ""
-        )[:140]
+        )
+        desc = clean_summary(desc)
         if title:
             out.append({"title": title, "summary": desc, "url": link, "source": source_name})
 
@@ -157,7 +170,8 @@ def parse_feed(url: str, source_name: str, limit: int = 8) -> list[dict]:
                 en.findtext("a:summary", default="", namespaces=ns)
                 or en.findtext("a:content", default="", namespaces=ns)
                 or ""
-            )[:140]
+            )
+            desc = clean_summary(desc)
             if title:
                 out.append({"title": title, "summary": desc, "url": link, "source": source_name})
 
