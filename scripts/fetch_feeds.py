@@ -33,7 +33,7 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 
 import requests
 
@@ -49,6 +49,11 @@ UAS = [
 ]
 ACCEPT = "application/rss+xml, application/atom+xml, application/xml, text/xml, */*"
 TIMEOUT = 12
+
+MRSS = "{http://search.yahoo.com/mrss/}"
+CONTENT_NS = "{http://purl.org/rss/1.0/modules/content/}encoded"
+MAX_DETAIL = 600        # 카드에서 펼쳐 보여줄 긴 요약 길이
+SUMMARY_LEN = 140       # 카드에 깔리는 기본 요약 길이
 
 CATEGORY_ORDER = [
     "trend",
@@ -95,12 +100,223 @@ TEASER_RE = re.compile(r"link for teaser title:\s*\S+", re.I)
 READMORE_RE = re.compile(r"\bread more\b\s*\.*", re.I)
 
 
-def clean_summary(s: str, limit: int = 140) -> str:
+def clean_summary(s: str, limit: int = SUMMARY_LEN) -> str:
     """피드 요약에서 사이트 장치 문구를 덜어낸다."""
     s = TEASER_RE.sub(" ", s)
     s = READMORE_RE.sub(" ", s)
     s = re.sub(r"\s+", " ", s).strip(" .·|-")
     return s[:limit].strip()
+
+
+# ── 썸네일 추출 ──────────────────────────────────────────────────────────
+
+IMG_SRC_RE = re.compile(r"<img[^>]+src\s*=\s*[\"']([^\"']+)[\"']", re.I)
+IMG_EXT_RE = re.compile(r"\.(jpe?g|png|webp|gif|avif)(\?|#|$)", re.I)
+BAD_IMG_RE = re.compile(r"(feedburner|doubleclick|\.gif\?|\.svg|pixel|spacer|blank\.)", re.I)
+
+
+def valid_image_url(u: str) -> str:
+    """http(s) 절대 주소의 이미지 URL 만 통과시킨다 (상대 경로·data: 제외)."""
+    u = (u or "").strip()
+    if not u:
+        return ""
+    if u.startswith("//"):
+        u = "https:" + u
+    if not re.match(r"^https?://", u, re.I):
+        return ""
+    if len(u) > 1200 or BAD_IMG_RE.search(u):
+        return ""
+    try:
+        p = urlparse(u)
+    except Exception:  # noqa: BLE001
+        return ""
+    if not p.netloc or "." not in (p.hostname or ""):
+        return ""
+    return u
+
+
+def image_from_node(node: ET.Element, html_blobs: list[str]) -> str:
+    """media:content / media:thumbnail / enclosure / 본문 <img> 순서로 썸네일을 찾는다."""
+    for el in node.iter():
+        tag = el.tag
+        if tag == MRSS + "thumbnail":
+            u = valid_image_url(el.attrib.get("url", ""))
+            if u:
+                return u
+        elif tag == MRSS + "content":
+            typ = (el.attrib.get("type") or "").lower()
+            medium = (el.attrib.get("medium") or "").lower()
+            url = el.attrib.get("url", "")
+            if medium == "image" or typ.startswith("image") or (
+                not typ and not medium and IMG_EXT_RE.search(url)
+            ):
+                u = valid_image_url(url)
+                if u:
+                    return u
+        elif tag == "enclosure":
+            typ = (el.attrib.get("type") or "").lower()
+            url = el.attrib.get("url", "")
+            if typ.startswith("image") or (not typ and IMG_EXT_RE.search(url)):
+                u = valid_image_url(url)
+                if u:
+                    return u
+        elif tag == "{http://www.w3.org/2005/Atom}link":
+            typ = (el.attrib.get("type") or "").lower()
+            if el.attrib.get("rel") == "enclosure" and typ.startswith("image"):
+                u = valid_image_url(el.attrib.get("href", ""))
+                if u:
+                    return u
+
+    for blob in html_blobs:
+        if not blob:
+            continue
+        for m in IMG_SRC_RE.finditer(blob):
+            u = valid_image_url(html.unescape(m.group(1)))
+            if u:
+                return u
+    return ""
+
+
+# ── 한국어 번역 (비한국어 항목만) ────────────────────────────────────────
+
+TRANSLATE_URL = "https://translate.googleapis.com/translate_a/single"
+SEP = "\n@@@\n"          # 번역 결과에서도 그대로 보존되는 구분자 (@@SEP@@ 는 '9월'로 번역됨)
+TR_TIMEOUT = 20
+TR_WORKERS = 5
+
+
+def hangul_ratio(s: str) -> float:
+    letters = re.findall(r"[A-Za-z가-힣]", s or "")
+    if not letters:
+        return 0.0
+    return sum(1 for c in letters if "가" <= c <= "힣") / len(letters)
+
+
+def needs_translation(s: str) -> bool:
+    """한글 비율이 낮은(= 한국어가 아닌) 텍스트만 번역한다."""
+    s = (s or "").strip()
+    if len(s) < 2:
+        return False
+    return hangul_ratio(s) < 0.35
+
+
+def _translate_raw(text: str) -> str:
+    """구글 번역 무료 엔드포인트 1회 호출 (실패 시 빈 문자열)."""
+    for attempt in range(3):
+        try:
+            r = requests.post(
+                TRANSLATE_URL,
+                data={"client": "gtx", "sl": "auto", "tl": "ko", "dt": "t", "q": text},
+                timeout=TR_TIMEOUT,
+            )
+            if r.status_code == 200:
+                segs = (r.json() or [None])[0] or []
+                return "".join(s[0] for s in segs if s and s[0]).strip()
+            if r.status_code in (429, 500, 502, 503):
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            return ""
+        except Exception:  # noqa: BLE001
+            time.sleep(1.0 * (attempt + 1))
+    return ""
+
+
+def translate_many(texts: list[str]) -> list[str]:
+    """구분자로 묶어 한 번에 번역. 구분자 수가 어긋나면 그 배치만 개별 번역."""
+    if not texts:
+        return []
+    if len(texts) == 1:
+        return [_translate_raw(texts[0])]
+    joined = _translate_raw(SEP.join(texts))
+    if joined:
+        parts = re.split(r"\s*@@@\s*", joined)
+        if len(parts) == len(texts):
+            return [p.strip() for p in parts]
+    return [_translate_raw(t) for t in texts]
+
+
+def _chunk(texts: list[str], max_items: int, max_chars: int) -> list[list[str]]:
+    out: list[list[str]] = []
+    cur: list[str] = []
+    size = 0
+    for t in texts:
+        if cur and (len(cur) >= max_items or size + len(t) > max_chars):
+            out.append(cur)
+            cur, size = [], 0
+        cur.append(t)
+        size += len(t) + len(SEP)
+    if cur:
+        out.append(cur)
+    return out
+
+
+def translate_jobs(jobs: list[tuple[dict, str]], max_items: int, max_chars: int) -> list[tuple[dict, str]]:
+    """(항목, 원문) 목록을 묶어 병렬 번역하고 (항목, 번역문) 으로 돌려준다."""
+    if not jobs:
+        return []
+    batches = _chunk([t for _, t in jobs], max_items, max_chars)
+    pairs: list[tuple[list[tuple[dict, str]], list[str]]] = []
+    i = 0
+    for b in batches:
+        pairs.append((jobs[i:i + len(b)], b))
+        i += len(b)
+
+    results: dict[int, list[str]] = {}
+    with ThreadPoolExecutor(max_workers=TR_WORKERS) as ex:
+        futs = {ex.submit(translate_many, b): k for k, (_, b) in enumerate(pairs)}
+        for f in as_completed(futs):
+            k = futs[f]
+            try:
+                results[k] = f.result()
+            except Exception:  # noqa: BLE001
+                results[k] = [""] * len(pairs[k][1])
+
+    out: list[tuple[dict, str]] = []
+    for k, (jb, b) in enumerate(pairs):
+        outs = results.get(k) or [""] * len(b)
+        for (it, _), tr in zip(jb, outs):
+            out.append((it, (tr or "").strip()))
+    return out
+
+
+def add_translations(categories: dict[str, dict]) -> dict:
+    """모든 카테고리의 최종 항목에 title_ko / summary_ko / detail_ko 를 붙인다."""
+    title_jobs: list[tuple[dict, str]] = []
+    body_jobs: list[tuple[dict, str]] = []
+    for cat in CATEGORY_ORDER:
+        for it in categories.get(cat, {}).get("items", []) or []:
+            title = it.get("title") or ""
+            if needs_translation(title):
+                title_jobs.append((it, title.strip()))
+            body = (it.get("detail") or it.get("summary") or "").strip()
+            if needs_translation(body):
+                body_jobs.append((it, body[:MAX_DETAIL]))
+
+    stats = {
+        "title_attempted": len(title_jobs),
+        "body_attempted": len(body_jobs),
+        "title_ok": 0,
+        "body_ok": 0,
+    }
+
+    t0 = time.time()
+    for it, tr in translate_jobs(title_jobs, max_items=14, max_chars=3500):
+        it["title_ko"] = tr
+        if tr:
+            stats["title_ok"] += 1
+    for it, tr in translate_jobs(body_jobs, max_items=10, max_chars=5500):
+        tr = tr[:MAX_DETAIL].strip()
+        it["detail_ko"] = tr
+        it["summary_ko"] = tr[:SUMMARY_LEN].strip()
+        if tr:
+            stats["body_ok"] += 1
+
+    stats["seconds"] = round(time.time() - t0, 1)
+    log(
+        f"[번역] 제목 {stats['title_ok']}/{stats['title_attempted']} · "
+        f"요약 {stats['body_ok']}/{stats['body_attempted']} ({stats['seconds']}s)"
+    )
+    return stats
 
 
 def http_get(url: str) -> requests.Response | None:
@@ -145,14 +361,18 @@ def parse_feed(url: str, source_name: str, limit: int = 8) -> list[dict]:
         if not link:
             # RSS 1.0 은 link 가 rdf:about 속성인 경우가 있다
             link = it.attrib.get("{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about", "")
-        desc = strip_html(
-            it.findtext("description")
-            or it.findtext("{http://purl.org/rss/1.0/modules/content/}encoded")
-            or ""
-        )
-        desc = clean_summary(desc)
+        raw_html = it.findtext(CONTENT_NS) or ""
+        raw_desc = it.findtext("description") or ""
+        full = strip_html(raw_html) if len(strip_html(raw_html)) >= len(strip_html(raw_desc)) else strip_html(raw_desc)
         if title:
-            out.append({"title": title, "summary": desc, "url": link, "source": source_name})
+            out.append({
+                "title": title,
+                "summary": clean_summary(full, SUMMARY_LEN),
+                "detail": clean_summary(full, MAX_DETAIL),
+                "url": link,
+                "source": source_name,
+                "image": image_from_node(it, [raw_html, raw_desc]),
+            })
 
     # Atom <entry>
     if not out:
@@ -166,14 +386,18 @@ def parse_feed(url: str, source_name: str, limit: int = 8) -> list[dict]:
             if not link:
                 el = en.find("a:link", ns)
                 link = el.attrib.get("href", "") if el is not None else ""
-            desc = strip_html(
-                en.findtext("a:summary", default="", namespaces=ns)
-                or en.findtext("a:content", default="", namespaces=ns)
-                or ""
-            )
-            desc = clean_summary(desc)
+            raw_sum = en.findtext("a:summary", default="", namespaces=ns)
+            raw_con = en.findtext("a:content", default="", namespaces=ns)
+            full = strip_html(raw_con) if len(strip_html(raw_con)) >= len(strip_html(raw_sum)) else strip_html(raw_sum)
             if title:
-                out.append({"title": title, "summary": desc, "url": link, "source": source_name})
+                out.append({
+                    "title": title,
+                    "summary": clean_summary(full, SUMMARY_LEN),
+                    "detail": clean_summary(full, MAX_DETAIL),
+                    "url": link,
+                    "source": source_name,
+                    "image": image_from_node(en, [raw_con, raw_sum]),
+                })
 
     if VERBOSE:
         log(f"  · {source_name}: {len(out)}건")
@@ -206,8 +430,10 @@ def fetch_wiki_ko() -> list[dict]:
             out.append({
                 "title": f"[{year}년 오늘] {text[:70]}",
                 "summary": text[:140],
+                "detail": text[:MAX_DETAIL],
                 "url": page_url or "https://ko.wikipedia.org",
                 "source": "위키 오늘의 역사",
+                "image": "",
             })
     if VERBOSE:
         log(f"  · 위키 오늘의 역사: {len(out)}건")
@@ -235,8 +461,10 @@ def fetch_hackernews() -> list[dict]:
             return {
                 "title": d["title"],
                 "summary": f"추천 {d.get('score', 0)} · 댓글 {d.get('descendants', 0)}",
+                "detail": "",
                 "url": d.get("url") or f"https://news.ycombinator.com/item?id={sid}",
                 "source": "Hacker News",
+                "image": "",
             }
         return None
 
@@ -516,6 +744,11 @@ def main() -> int:
         }
 
     total = sum(c.get("count", 0) for c in categories.values())
+
+    tr_stats = {"skipped": True}
+    if not check_only and total > 0:
+        tr_stats = add_translations(categories)
+
     now = datetime.now(KST)
     payload = {
         "generated_at": now.isoformat(timespec="seconds"),
@@ -523,6 +756,10 @@ def main() -> int:
         "categories": categories,
         "totals": {cat: categories.get(cat, {}).get("count", 0) for cat in CATEGORY_ORDER},
         "total": total,
+        "translated": tr_stats,
+        "with_image": sum(
+            1 for cat in CATEGORY_ORDER for it in (categories.get(cat, {}).get("items") or []) if it.get("image")
+        ),
         "failed_categories": failures,
         "thin_categories": thin,
     }

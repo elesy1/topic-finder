@@ -125,8 +125,27 @@
     font-family:inherit;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer;
   }
   .card.picked .pick{background:var(--accent);color:#fff;border-color:transparent}
+  .c-body{display:flex;gap:10px;align-items:flex-start}
+  .c-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+  .c-thumb{
+    flex:0 0 auto;width:86px;height:86px;border-radius:10px;object-fit:cover;
+    background:var(--surface-alt);border:1px solid var(--border);display:block;
+  }
   h3.t{margin:0;font-size:14.5px;font-weight:700;line-height:1.42;word-break:break-word}
+  .t-orig{margin:0;font-size:11.5px;color:var(--muted);line-height:1.35;word-break:break-word}
   p.d{margin:0;font-size:12.5px;color:var(--muted);word-break:break-word}
+  .prev{display:none;border-top:1px dashed var(--border);padding-top:8px;flex-direction:column;gap:8px}
+  .prev.show{display:flex}
+  .prev .blk{display:flex;flex-direction:column;gap:2px}
+  .prev .lbl{font-size:10.5px;font-weight:800;color:var(--accent);letter-spacing:.2px}
+  .prev .ko{font-size:12.5px;color:var(--text);line-height:1.6;word-break:break-word;white-space:pre-line}
+  .prev .en{font-size:11.5px;color:var(--muted);line-height:1.55;word-break:break-word}
+  .c-btns{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .more{
+    border:1px solid var(--border);background:var(--surface-alt);color:var(--text);
+    font-family:inherit;font-size:12px;font-weight:700;padding:6px 10px;border-radius:9px;cursor:pointer;white-space:nowrap;
+  }
+  .more.on{background:var(--accent-soft);color:var(--accent);border-color:transparent}
   .c-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
   .dupwhy{font-size:11.5px;color:var(--amber);font-weight:600;word-break:break-word;flex:1;min-width:0}
   .open{
@@ -293,6 +312,7 @@
     notion: { items: [], counts: { total: 0, shorts: 0, insta: 0 } },
     query: "",
     picked: [],
+    expanded: new Set(),
     dupIndex: null, // notion items + 토큰 캐시
   };
 
@@ -343,9 +363,12 @@
     }));
   }
 
-  function findDuplicate(title, summary) {
+  function findDuplicate(item) {
     if (!state.dupIndex) return null;
-    const cand = tokenize(title + " " + (summary || ""));
+    // 원문 제목 + 한국어 제목을 모두 토큰화해 매칭한다
+    const cand = tokenize(
+      (item.title || "") + " " + (item.title_ko || "") + " " + (item.summary || "")
+    );
     if (cand.size === 0) return null;
     for (const item of state.dupIndex) {
       const nt = item.tokens;
@@ -439,12 +462,14 @@
   }
 
   const isPicked = (t) => state.picked.some((x) => x.title === t);
+  const itemKey = (it) => (it.url || it.title || "").trim();
 
   function togglePick(item, dup) {
     const i = state.picked.findIndex((x) => x.title === item.title);
     if (i >= 0) state.picked.splice(i, 1);
     else state.picked.push({
       title: item.title,
+      title_ko: item.title_ko || "",
       url: item.url || "",
       source: item.source || "",
       cat: state.cat,
@@ -459,7 +484,7 @@
     if (!n) { els.bottom.classList.remove("show"); return; }
     els.bottom.classList.add("show");
     els.bCount.textContent = `선택 ${n}건`;
-    els.bSub.textContent = state.picked.map((x) => x.title).join(" / ");
+    els.bSub.textContent = state.picked.map((x) => x.title_ko || x.title).join(" / ");
   }
 
   function renderDupPanel() {
@@ -501,9 +526,10 @@
     const rows = [];
     let dupCount = 0;
     for (const it of items) {
-      const dup = findDuplicate(it.title, it.summary);
+      const dup = findDuplicate(it);
       if (dup) dupCount++;
-      if (q && !(it.title || "").toLowerCase().includes(q)) continue;
+      const hay = ((it.title || "") + " " + (it.title_ko || "")).toLowerCase();
+      if (q && !hay.includes(q)) continue;
       if (dup && hideDup && !q) continue;
       rows.push({ it, dup });
     }
@@ -522,6 +548,14 @@
     els.list.innerHTML = rows.map(({ it, dup }, idx) => {
       const picked = isPicked(it.title);
       const host = hostOf(it.url);
+      const mainTitle = it.title_ko || it.title;
+      const origTitle = it.title_ko && it.title_ko !== it.title ? it.title : "";
+      const summary = it.summary_ko || it.summary || "";
+      const koFull = (it.detail_ko || "").trim();
+      const enFull = (it.detail || "").trim();
+      const hasMore =
+        koFull.length > summary.length + 20 || enFull.length > summary.length + 20;
+      const open = state.expanded.has(itemKey(it));
       return `<article class="card ${picked ? "picked" : ""} ${dup ? "dup" : ""}">
         <div class="c-top">
           <span class="src">${esc(it.source || "피드")}</span>
@@ -529,13 +563,26 @@
           <span class="grow"></span>
           <button type="button" class="pick" data-act="pick" data-i="${idx}">${picked ? "✓ 선택됨" : "+ 선택"}</button>
         </div>
-        <h3 class="t">${esc(it.title)}</h3>
-        ${it.summary ? `<p class="d">${esc(it.summary)}</p>` : ""}
+        <div class="c-body">
+          <div class="c-main">
+            <h3 class="t">${esc(mainTitle)}</h3>
+            ${origTitle ? `<p class="t-orig">${esc(origTitle)}</p>` : ""}
+            ${summary ? `<p class="d">${esc(summary)}</p>` : ""}
+          </div>
+          ${it.image ? `<img class="c-thumb" src="${esc(it.image)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}
+        </div>
+        ${hasMore ? `<div class="prev ${open ? "show" : ""}" data-prev="${idx}">
+          ${koFull ? `<div class="blk"><span class="lbl">한국어 요약</span><div class="ko">${esc(koFull)}</div></div>` : ""}
+          ${enFull && (koFull || enFull !== summary) ? `<div class="blk"><span class="lbl">원문 요약</span><div class="en">${esc(enFull)}</div></div>` : ""}
+        </div>` : ""}
         <div class="c-foot">
           <div class="dupwhy">${dup ? "노션: " + esc(dup.title) : (host ? esc(host) : "")}</div>
-          ${it.url
-            ? `<a class="open" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>`
-            : ""}
+          <div class="c-btns">
+            ${hasMore ? `<button type="button" class="more ${open ? "on" : ""}" data-act="more" data-i="${idx}">${open ? "접기 ▴" : "미리보기 ▾"}</button>` : ""}
+            ${it.url
+              ? `<a class="open" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>`
+              : ""}
+          </div>
         </div>
       </article>`;
     }).join("");
@@ -545,6 +592,26 @@
       btn.addEventListener("click", () => {
         const r = view[Number(btn.getAttribute("data-i"))];
         if (r) togglePick(r.it, r.dup);
+      });
+    });
+    els.list.querySelectorAll('[data-act="more"]').forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const i = Number(btn.getAttribute("data-i"));
+        const r = view[i];
+        if (!r) return;
+        const key = itemKey(r.it);
+        const panel = els.list.querySelector(`[data-prev="${i}"]`);
+        if (state.expanded.has(key)) {
+          state.expanded.delete(key);
+          btn.classList.remove("on");
+          btn.textContent = "미리보기 ▾";
+          if (panel) panel.classList.remove("show");
+        } else {
+          state.expanded.add(key);
+          btn.classList.add("on");
+          btn.textContent = "접기 ▴";
+          if (panel) panel.classList.add("show");
+        }
       });
     });
   }
