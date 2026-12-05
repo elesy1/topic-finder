@@ -408,12 +408,14 @@ def fix_links(items: list[dict]) -> list[dict]:
 
 
 def dedupe(items: list[dict]) -> list[dict]:
+    """제목이 같거나(대소문자·문장부호 무시) 사실상 같은 항목은 하나만 남긴다."""
     out, seen = [], set()
     for it in items:
         t = (it.get("title") or "").strip()
-        if not t or t in seen:
+        key = re.sub(r"[^0-9a-z가-힣]+", "", t.lower())
+        if not t or key in seen:
             continue
-        seen.add(t)
+        seen.add(key)
         it["title"] = t
         it["summary"] = (it.get("summary") or "").strip()
         it["url"] = (it.get("url") or "").strip()

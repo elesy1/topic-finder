@@ -1,10 +1,16 @@
 {
- "generated_at": "2026-12-05T14:00:29+09:00",
- "generated_at_kst": "2026-12-05 14:00 KST",
+ "generated_at": "2026-12-05T14:09:26+09:00",
+ "generated_at_kst": "2026-12-05 14:09 KST",
  "categories": {
   "trend": {
    "label": "🔥 트렌드",
    "items": [
+    {
+     "title": "캐디",
+     "summary": "급상승 검색어 — 검색 결과로 바로 연결합니다",
+     "url": "https://www.google.com/search?hl=ko&gl=kr&q=%EC%BA%90%EB%94%94",
+     "source": "구글 트렌드 KR"
+    },
     {
      "title": "오픈ai",
      "summary": "급상승 검색어 — 검색 결과로 바로 연결합니다",
@@ -48,45 +54,39 @@
      "source": "구글 트렌드 KR"
     },
     {
-     "title": "오경미",
+     "title": "ncaa football (fbs i)",
      "summary": "급상승 검색어 — 검색 결과로 바로 연결합니다",
-     "url": "https://www.google.com/search?hl=ko&gl=kr&q=%EC%98%A4%EA%B2%BD%EB%AF%B8",
-     "source": "구글 트렌드 KR"
+     "url": "https://www.google.com/search?hl=en&gl=us&q=ncaa%20football%20%28fbs%20i%29",
+     "source": "구글 트렌드 US"
+    },
+    {
+     "title": "ava duvernay",
+     "summary": "급상승 검색어 — 검색 결과로 바로 연결합니다",
+     "url": "https://www.google.com/search?hl=en&gl=us&q=ava%20duvernay",
+     "source": "구글 트렌드 US"
+    },
+    {
+     "title": "utah head coach",
+     "summary": "급상승 검색어 — 검색 결과로 바로 연결합니다",
+     "url": "https://www.google.com/search?hl=en&gl=us&q=utah%20head%20coach",
+     "source": "구글 트렌드 US"
+    },
+    {
+     "title": "utah football coach",
+     "summary": "급상승 검색어 — 검색 결과로 바로 연결합니다",
+     "url": "https://www.google.com/search?hl=en&gl=us&q=utah%20football%20coach",
+     "source": "구글 트렌드 US"
+    },
+    {
+     "title": "john travolta",
+     "summary": "급상승 검색어 — 검색 결과로 바로 연결합니다",
+     "url": "https://www.google.com/search?hl=en&gl=us&q=john%20travolta",
+     "source": "구글 트렌드 US"
     },
     {
      "title": "suge knight",
      "summary": "급상승 검색어 — 검색 결과로 바로 연결합니다",
      "url": "https://www.google.com/search?hl=en&gl=us&q=suge%20knight",
-     "source": "구글 트렌드 US"
-    },
-    {
-     "title": "ufc 335",
-     "summary": "급상승 검색어 — 검색 결과로 바로 연결합니다",
-     "url": "https://www.google.com/search?hl=en&gl=us&q=ufc%20335",
-     "source": "구글 트렌드 US"
-    },
-    {
-     "title": "jacob rodriguez",
-     "summary": "급상승 검색어 — 검색 결과로 바로 연결합니다",
-     "url": "https://www.google.com/search?hl=en&gl=us&q=jacob%20rodriguez",
-     "source": "구글 트렌드 US"
-    },
-    {
-     "title": "ohio state football playoffs",
-     "summary": "급상승 검색어 — 검색 결과로 바로 연결합니다",
-     "url": "https://www.google.com/search?hl=en&gl=us&q=ohio%20state%20football%20playoffs",
-     "source": "구글 트렌드 US"
-    },
-    {
-     "title": "cameron diaz",
-     "summary": "급상승 검색어 — 검색 결과로 바로 연결합니다",
-     "url": "https://www.google.com/search?hl=en&gl=us&q=cameron%20diaz",
-     "source": "구글 트렌드 US"
-    },
-    {
-     "title": "mike waltz",
-     "summary": "급상승 검색어 — 검색 결과로 바로 연결합니다",
-     "url": "https://www.google.com/search?hl=en&gl=us&q=mike%20waltz",
      "source": "구글 트렌드 US"
     },
     {
@@ -96,27 +96,21 @@
      "source": "구글 뉴스 KR"
     },
     {
+     "title": "‘원광보건대 학력 누락’ 한준호, 공무집행방해 등으로 고발당해 - 한겨레",
+     "summary": "‘원광보건대 학력 누락’ 한준호, 공무집행방해 등으로 고발당해 한겨레 한준호 ‘싱가포르 비하 발언’ 외신까지 번져…홍콩 SCMP도 보도 JTBC 홍콩 언론도 한준호 \"더러운 인종들\" 발언 보도…野 \"외교 부담, 지명 철회해야\" 조선일보 한준호 학력·이",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9HVUFiTTh5aFV1aU85OGJMMjlYMkJTQWllc29jWXlTajlPakdsenlYcDRKNHd2bzU1N1ZzdHVDMHRfSC0xN2pDdXEzNFNoZlMyNVgzMVlMWUpCdFBRWUs3VmY1V1l4UUlHUXphUEV5ZUlFa0tx?oc=5",
+     "source": "구글 뉴스 KR"
+    },
+    {
      "title": "장동혁의 ‘회피 정치’…조작징계·내란 사과 이슈마다 국회 밖으로 - 한겨레",
-     "summary": "장동혁의 ‘회피 정치’…조작징계·내란 사과 이슈마다 국회 밖으로 한겨레 “계엄 끝났지만, 책임은 아직”… 법정에 선 시민 3만 7000명[취중생] 서울신문 김태규 “12·3 내란 인정 안 해…민주당 탄핵·예산 삭감 먼저 사과해야” [현장영상] KBS",
+     "summary": "장동혁의 ‘회피 정치’…조작징계·내란 사과 이슈마다 국회 밖으로 한겨레 李 대통령, 광장 요구 외면한 채 응원봉만 흔들어선 '국민주권 시대' 열지 못한다 프레시안 김태규 “12·3 내란 인정 안 해…민주당 탄핵·예산 삭감 먼저 사과해야” [현장영상]",
      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1lenRnYzdKOUZxZm9SVmdHZ0lKTXIzVHFJTFU3RURpdGRlUDBNUnc0STJLVTBRY2phZDd3R1dvS2JSQjVjNUhNWk9rMS1WUVBvRU8wQkhZOVVzdlpnem1ZaW90RUlPMEtSdUhPUV9pNTNoTFdC?oc=5",
      "source": "구글 뉴스 KR"
     },
     {
-     "title": "'원광보건대 학력누락' 한준호 후보자, 중수청에 고발당해 - MBC 뉴스",
-     "summary": "'원광보건대 학력누락' 한준호 후보자, 중수청에 고발당해 MBC 뉴스 한준호 ‘싱가포르 비하 발언’ 외신까지 번져…홍콩 SCMP도 보도 JTBC 홍콩 언론도 한준호 \"더러운 인종들\" 발언 보도…野 \"외교 부담, 지명 철회해야\" 조선일보 한준호 학력·이",
-     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAxT2dYOHBQVUJJMHpHUVRtUTdNLXBvWlNBZFJQblBFelNhamhDcUVwNjR2MXZSVHd1UW5LOXQ3Z0NSQWJYbXluZjMtWExHOWtxN3U0Y0NuajdwYV9ZZkZZdjlHQTNXdWVlR2RuUG5TemM2Nlh5cmpV0gF3QVVfeXFMUHZkT2pjaVBiUEppdGpYSC15NTJNeGxaN0RMOHViS2hCUW10NEl0QmdwREtvUG9HVzBnZkhHS1FfcUF6SGtibUxZUmJacDVsR014VmltT2dYdlMzbndab05jQnh0Zzh3WUZfSmJFa0c1ZGpOYU92OG8?oc=5",
-     "source": "구글 뉴스 KR"
-    },
-    {
      "title": "법원장들 이견 없이 “탄핵 반대”... 회의 막판에 ‘단호히’ 표현 추가 - 조선일보",
-     "summary": "법원장들 이견 없이 “탄핵 반대”... 회의 막판에 ‘단호히’ 표현 추가 조선일보 “재판 이유로 사법독립 위협… 헌법질서 아래 용인 안 돼” 법률신문 국힘 \"曺 탄핵 기각되면 문 닫을 건 헌재 아닌 민주당\" 연합뉴스TV 침묵 깬 조희대 “헌법 책무 다",
+     "summary": "법원장들 이견 없이 “탄핵 반대”... 회의 막판에 ‘단호히’ 표현 추가 조선일보 “재판 이유로 사법독립 위협… 헌법질서 아래 용인 안 돼” 법률신문 민주당, 전국법원장회의 성명에 “대법원장 개인 보호 우려…성찰이 먼저” KBS 뉴스 [속보]與전용기",
      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPb29mNHVZWmV5MVhab0ZEZDMtR294STl6cG9sUlRYTzNQXzRCaDQ4dUljODVmWW8yNnJxa3otZjZtRldqWlFudFhnbU8xNzJSNEF2dmdudmtsQU52a3ZDcms2Nmt3Mm1XTERsZUtnaU9aRVNKSHI4M0x2SEdPM2pkbGdUVEhKbG8?oc=5",
-     "source": "구글 뉴스 KR"
-    },
-    {
-     "title": "‘16년 수능 감독 중 가장 긴장됐다’…AI 부정행위가 바꾼 시험장 - BBC",
-     "summary": "‘16년 수능 감독 중 가장 긴장됐다’…AI 부정행위가 바꾼 시험장 BBC “AI로 수학 빼고 다 1등급” 인증글…학교 수사 의뢰 KBS 뉴스 수능에 논술까지 구멍...기말고사 앞둔 중·고교도 불안 YTN \"머리카락에 카메라 숨겨\"…고교내신 AI부정",
-     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1IVE9VOVNvT2pad2ZjdlpLWkhJOTBFTGhKNlhkcjdFV0txX2V5dkJLZS1OUE8zVzgyRWg2SnJ1VHNEX3ZsTkNyVkIyeHB0cXBUNTRYV1VOVlJlUW5nNHfSAWNBVV95cUxQVklGM1pFM3d3dnNRNlBudmQxLVZxWkRXREw4eVFBVGVOVWhFOUllemtWMHd6UjBrNTBxQmNyX0R3RFU0Rm96cndidFIyTlFtVG92NHQ4UlZqQzA0MFpNQW5YdG8?oc=5",
      "source": "구글 뉴스 KR"
     },
     {
@@ -138,15 +132,21 @@
      "source": "구글 뉴스 KR"
     },
     {
-     "title": "젠슨황, 美핵기밀 취급 최고수준 인가 수년간 유지…최근 박탈 - 조세금융신문",
-     "summary": "젠슨황, 美핵기밀 취급 최고수준 인가 수년간 유지…최근 박탈 조세금융신문 젠슨황 “모른다, 기억 안 난다” 260번…앨리스황 성관계는 “3년간 4번” 동아일보 청문회서 무너진 젠슨 황 'AI 황제' 이미지…무한조사 늪으로 연합뉴스 [속보] 젠슨 황,",
-     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1VaXN6QU1vbXh6bWtVOThxUW9NOXpKZ1NMcC1SZU94d3dyRUQ1NGgtYVdFMVZMNzlkVlJjVHNmOElSUlJyWTJLZ2pJZDkzeHpHZ05pN1FTRmhBczdaanhHeQ?oc=5",
-     "source": "구글 뉴스 세계"
+     "title": "“AI로 수학 빼고 다 1등급” 인증글…학교 수사 의뢰 - KBS 뉴스",
+     "summary": "“AI로 수학 빼고 다 1등급” 인증글…학교 수사 의뢰 KBS 뉴스 Google 뉴스에서 헤드라인 및 의견 더보기",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA0SVV2X2xGdUV5LTZWd2xLOW9kYUFSSUoyWnAzMnNuYjhrVW14SjFwZlB0eFNacF9Gb1NQdEsyNGZUSDh6QzZiZEEzbnBLZnN6cld1S3NGT19kWnc?oc=5",
+     "source": "구글 뉴스 KR"
     },
     {
      "title": "美 F-16 추락한 호르무즈 해협선 미·이란 '조용한 전투' - 연합뉴스",
      "summary": "美 F-16 추락한 호르무즈 해협선 미·이란 '조용한 전투' 연합뉴스 美 F-16 전투기 호르무즈서 추락…트럼프 “격추 여부 불확실” 중앙일보 미 F-16 전투기, 이란 인근 호르무즈 해협서 추락…조종사는 무인정으로 구조 경향신문 미 언론 \"F-16,",
      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1WYnBqNHRuUW42b284MnpVUWdadjRFRHVHNHJjeUNPV0VnRFZyR1M4VW5MaTkzZUhjQlFPSmxHdi1OT080WFBwMzBFN1lmVm83OEpLSHlLOGFzZ3fSAWBBVV95cUxNcEFiWlRfRkd3ejEzVDU5aldvSkU4VW1TelJ3U1k5NWphVENqRGVPTzRkOVprRXlVR05RMFhkX01RNVNiOURaeXhQV3BpanhMVHBvelNXbldVR0kwTXhzTjI?oc=5",
+     "source": "구글 뉴스 세계"
+    },
+    {
+     "title": "젠슨황, 美핵기밀 취급 최고수준 인가 수년간 유지…최근 박탈 - 조세금융신문",
+     "summary": "젠슨황, 美핵기밀 취급 최고수준 인가 수년간 유지…최근 박탈 조세금융신문 젠슨황 “모른다, 기억 안 난다” 260번…앨리스황 성관계는 “3년간 4번” 동아일보 젠슨 황, 미 청문회서 \"기억나지 않는다\" 138회, \"모른다\" 122회 조선일보 [속보]",
+     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1VaXN6QU1vbXh6bWtVOThxUW9NOXpKZ1NMcC1SZU94d3dyRUQ1NGgtYVdFMVZMNzlkVlJjVHNmOElSUlJyWTJLZ2pJZDkzeHpHZ05pN1FTRmhBczdaanhHeQ?oc=5",
      "source": "구글 뉴스 세계"
     },
     {
@@ -163,7 +163,7 @@
     },
     {
      "title": "“그 나라에선 종일 항일영화“…도쿄도지사, ’中 차별 발언’ 논란 - 연합뉴스TV",
-     "summary": "“그 나라에선 종일 항일영화“…도쿄도지사, ’中 차별 발언’ 논란 연합뉴스TV 도쿄도지사, 중국인 전철역살인에 中겨냥 독설…차별발언 논란도 연합뉴스 “여성이라면 누구든 상관없었다”…日 여대생 밀쳐 숨지게 한 中 유학생 채널A 日 여대생 피살에 중국대사",
+     "summary": "“그 나라에선 종일 항일영화“…도쿄도지사, ’中 차별 발언’ 논란 연합뉴스TV 도쿄도지사, 중국인 전철역살인에 中겨냥 독설…차별발언 논란도 연합뉴스 日 여대생 피살에 중국대사관 앞 항의 시위…경찰과 몸싸움까지 동아일보 \"나도 당할 수 있다\" 승강장 대",
      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBBZUlaX0VucUtidDhyb0RZSDBSSG96N1VlRWJWWkR1Yk03VzJLRThMRE1OUE9XeFROY0pxYXVWYzM3amdaeXlibFVyWVdwLURSWF9ORHlfd1hfdFJta3k4ZUpFanp3YTQ?oc=5",
      "source": "구글 뉴스 세계"
     },
@@ -175,7 +175,7 @@
     }
    ],
    "count": 28,
-   "generated_at": "2026-12-05T14:00:22+09:00"
+   "generated_at": "2026-12-05T14:09:19+09:00"
   },
   "wildlife": {
    "label": "🐾 야생동물·자연",
@@ -362,7 +362,7 @@
     }
    ],
    "count": 30,
-   "generated_at": "2026-12-05T14:00:22+09:00"
+   "generated_at": "2026-12-05T14:09:19+09:00"
   },
   "space": {
    "label": "🚀 우주·천문·물리",
@@ -470,12 +470,6 @@
      "source": "Phys.org 우주"
     },
     {
-     "title": "NASA volunteers tracked Artemis II, could help future missions",
-     "summary": "As NASA prepares for future Artemis missions and a sustained human presence on the moon, the agency is evaluating new ways to expand the cap",
-     "url": "https://phys.org/news/2026-12-nasa-volunteers-tracked-artemis-ii.html",
-     "source": "Phys.org 우주"
-    },
-    {
      "title": "Zapping moon dirt with electricity could keep future astronauts breathing",
      "summary": "Oxygen doesn't usually seem like it's heavy. But when you have to haul literal tons of it up to the moon for astronauts to breathe and to po",
      "url": "https://phys.org/news/2026-12-zapping-moon-dirt-electricity-future.html",
@@ -576,10 +570,16 @@
      "summary": "The search for life in the Universe always faces a fundamental question: where are the safest habitats for life? The answer depends on what",
      "url": "https://www.universetoday.com/articles/long-live-the-water-bears-maybe",
      "source": "Universe Today"
+    },
+    {
+     "title": "After More Than 8 Years and Nine Flybys, Bepi-Colombo is Orbiting Mercury",
+     "summary": "Bepi-Colombo is finally in orbit around Mercury. The combined ESA/JAXA mission features a unique two-orbiter design. Among the many question",
+     "url": "https://www.universetoday.com/articles/after-more-than-8-years-and-nine-flybys-bepi-colombo-is-orbiting-mercury",
+     "source": "Universe Today"
     }
    ],
    "count": 35,
-   "generated_at": "2026-12-05T14:00:22+09:00"
+   "generated_at": "2026-12-05T14:09:19+09:00"
   },
   "mind": {
    "label": "🧠 심리·뇌과학·건강",
@@ -790,7 +790,7 @@
     }
    ],
    "count": 34,
-   "generated_at": "2026-12-05T14:00:25+09:00"
+   "generated_at": "2026-12-05T14:09:22+09:00"
   },
   "mystery": {
    "label": "🕰️ 미스터리·역사",
@@ -953,7 +953,7 @@
     }
    ],
    "count": 26,
-   "generated_at": "2026-12-05T14:00:25+09:00"
+   "generated_at": "2026-12-05T14:09:22+09:00"
   },
   "tech": {
    "label": "💻 IT·AI·테크",
@@ -1104,43 +1104,43 @@
     },
     {
      "title": "My OpenAI Dot made a discovery without me asking",
-     "summary": "추천 356 · 댓글 147",
+     "summary": "추천 366 · 댓글 150",
      "url": "https://echo.ls/dots-cwc/",
      "source": "Hacker News"
     },
     {
      "title": "OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]",
-     "summary": "추천 126 · 댓글 74",
+     "summary": "추천 129 · 댓글 76",
      "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
      "source": "Hacker News"
     },
     {
      "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
-     "summary": "추천 826 · 댓글 579",
+     "summary": "추천 828 · 댓글 580",
      "url": "https://an.dywa.ng/ecc.html",
      "source": "Hacker News"
     },
     {
+     "title": "UBS: 3,302 billionaires now hold almost $20T wealth",
+     "summary": "추천 17 · 댓글 30",
+     "url": "https://www.ubs.com/global/en/media/display-page-ndp/en-20261203-bar26.html",
+     "source": "Hacker News"
+    },
+    {
      "title": "Tinybrowser: A browser running directly in the browser",
-     "summary": "추천 66 · 댓글 35",
+     "summary": "추천 68 · 댓글 35",
      "url": "https://tinybrowser.ericc.ch/",
      "source": "Hacker News"
     },
     {
      "title": "How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519",
-     "summary": "추천 184 · 댓글 72",
+     "summary": "추천 187 · 댓글 73",
      "url": "https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys",
-     "source": "Hacker News"
-    },
-    {
-     "title": "UBS: 3,302 billionaires now hold almost $20T wealth",
-     "summary": "추천 14 · 댓글 19",
-     "url": "https://www.ubs.com/global/en/media/display-page-ndp/en-20261203-bar26.html",
      "source": "Hacker News"
     }
    ],
    "count": 30,
-   "generated_at": "2026-12-05T14:00:26+09:00"
+   "generated_at": "2026-12-05T14:09:23+09:00"
   },
   "economy": {
    "label": "💰 경제·주식·재테크",
@@ -1182,6 +1182,18 @@
      "source": "한국경제"
     },
     {
+     "title": "“美에 공장 안 지으면 관세 300%”…트럼프, 또 관세 압박",
+     "summary": "도널드 트럼프 미국 대통령이 한국과 중국, 일본 등 주요 교역국을 언급하며 미국에 공장을 짓지 않는 외국 기업에 최대 300%의 관세를 부과하겠다고 재차 경고했다. 트럼프 대통령은",
+     "url": "https://www.mk.co.kr/news/world/12226862",
+     "source": "매일경제"
+    },
+    {
+     "title": "“가속페달 밟아”…70대 운전자 몰던 차량 식당 대기실 돌진 사고",
+     "summary": "경기 광명시의 한 식당 야외 대기 공간으로 차량이 돌진하는 사고가 발생했다. 5일 경찰에 따르면 이날 오전 11시32분께 경기 광명시 노온사동의 한 음식점 외부대기실로 70대 운전",
+     "url": "https://www.mk.co.kr/news/society/12226861",
+     "source": "매일경제"
+    },
+    {
      "title": "트럼프, ‘재즈의 전설’ 빌리 홀리데이 사후 사면…마약 소지죄 판결 80년 만",
      "summary": "도널드 트럼프 미국 대통령이 마약 소지 혐의로 복역한 전설적인 재즈 가수 빌리 홀리데이를 유죄 판결 약 80년 만에 사후 사면했다. 4일(현지시간) 영국 BBC 방송 등에 따르면",
      "url": "https://www.mk.co.kr/news/world/12226857",
@@ -1206,16 +1218,10 @@
      "source": "매일경제"
     },
     {
-     "title": "다문화 한부모 가족에 미리 찾아온 산타...여의도순복음교회 따뜻한 겨울 의류 선물",
-     "summary": "20가정에 50만원씩 총 1000만원 이영훈 목사 “하나님의 사랑 함께 나눠요”“서로 사랑하고 축복하며 우리 모두가 주님 안에서 행복한 날들을 보내시기를 바랍니다. 여러분이 어디에",
-     "url": "https://www.mk.co.kr/news/culture/12226847",
-     "source": "매일경제"
-    },
-    {
-     "title": "“밤잠 설치던 서학개미 희소식”…한국서도 美증시 낮 11시 매매 가능",
-     "summary": "6일부터 야간거래 도입…하루 23시간 거래미국 주요 증권거래소들이 야간거래를 전격 도입하면서 미국 주식시장 거래 시간이 하루 23시간으로 대폭 늘어난다. 한국 투자자들도 밤잠을 설",
-     "url": "https://www.mk.co.kr/news/stock/12226831",
-     "source": "매일경제"
+     "title": "송미령 장관 \"화천, 지역자산 활용 기본소득 모범 사례\"",
+     "summary": "(서울=연합뉴스) 한주홍 기자 = 송미령 농림축산식품부 장관은 5일 강원 화천군을 방문해 지역자산을 재원으로 하는 농어촌 기본소득 사업 추진 현",
+     "url": "https://www.yna.co.kr/view/AKR20261205021000030",
+     "source": "연합뉴스 경제"
     },
     {
      "title": "노동장관, '첫 단체협약' 리노공업 방문 \"일터 민주주의 출발점\"",
@@ -1248,12 +1254,6 @@
      "source": "연합뉴스 경제"
     },
     {
-     "title": "[바이오사이언스] 식약처 신속심사로 4년간 혁신의약품 62개 허가",
-     "summary": "(서울=연합뉴스) 신선미 기자 = 식품의약품안전처의 '글로벌 혁신제품 신속심사 지원체계'(GIFT)를 통해 허가받은 의약품이 4년간 62개에 달",
-     "url": "https://www.yna.co.kr/view/AKR20261204154300017",
-     "source": "연합뉴스 경제"
-    },
-    {
      "title": "젠슨황, 미국 핵기밀 취급 최고수준 인가 수년간 유지 - 연합뉴스TV",
      "summary": "젠슨황, 미국 핵기밀 취급 최고수준 인가 수년간 유지 연합뉴스TV 젠슨황 “모른다, 기억 안 난다” 260번…앨리스황 성관계는 “3년간 4번” 동아일보 젠슨 황, 미 청문회서 \"기억나지 않는다\" 138회, \"모른다\" 122회 조선일보 [속보] 젠슨 황",
      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5LaHp6LS1laDhiS2pVLVpFSVBfRC0zOExGVnlDSDhIWEVoNkdmY3I1Sk9kUHdaaDl3WnFDOUExYVZ2aWlIM0dPdUdfU3I5RklzNEd0MGtiMmt2QXV0eTZkNV9mdXJaMmM?oc=5",
@@ -1261,13 +1261,13 @@
     },
     {
      "title": "엔비디아, 분기보고서 제출 결국 연기…젠슨 황 의혹·수출통제 조사 - 연합인포맥스",
-     "summary": "엔비디아, 분기보고서 제출 결국 연기…젠슨 황 의혹·수출통제 조사 연합인포맥스 엔비디아·오픈AI 겹악재에 뉴욕증시 급락…나스닥 2.4%↓ 조선일보 엔비디아, 오라클, 해외뉴스, TSMC 마켓인 '황 리스크'에 출렁…AI주 급락에도 S&P 500 주간",
+     "summary": "엔비디아, 분기보고서 제출 결국 연기…젠슨 황 의혹·수출통제 조사 연합인포맥스 '황 리스크'에 출렁…AI주 급락에도 S&P 500 주간 보합 연합뉴스 엔비디아·오픈AI 겹악재에 뉴욕증시 급락…나스닥 2.4%↓ 조선일보 엔비디아, 오라클, 해외뉴스, T",
      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9UMlRhMGdkdHJEM1hBQkVWY2hnakJxaXZ6Yi1ib09uaUxfaXNTTS1sbGN2NkdxMTFrRXc2Sk1RNDhOTHRTbm5jNXpFRklVcENnUVR4Ym1sRERSYzRCRHFtekZNRWV4ZHM3SHI3YnNpNEE?oc=5",
      "source": "구글 뉴스 경제"
     },
     {
      "title": "오픈AI·젠슨황 쇼크, 코스피 5600→5200↓… 코스닥은 매도 사이드카 - 머니투데이",
-     "summary": "오픈AI·젠슨황 쇼크, 코스피 5600→5200↓… 코스닥은 매도 사이드카 머니투데이 7거래일 오르던 코스피, 갑자기 5% 급락한 이유는? 네이버페이 머니스토리 아침에 3% 오르던 코스피, 오후엔 5% 폭락…어떤 기사 쏟아졌길래 맥 못췄나 전자신문 오",
+     "summary": "오픈AI·젠슨황 쇼크, 코스피 5600→5200↓… 코스닥은 매도 사이드카 머니투데이 아침에 3% 오르던 코스피, 오후엔 5% 폭락…어떤 기사 쏟아졌길래 맥 못췄나 전자신문 오픈AI 쇼크에 코스피 5%대 급락, 외국인 선물 매수 주목 네이버페이 머니스",
      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1MMW1sWjNEeUNRZzZmb2FPZmtFOXZmMjdxSFpndzlpbnlLNnV0bk9ic19scmxIb3lyUy1WTWhhRVlLS3NTTEpuQ2pSNDVtM2ZfMEVUbDNPRm9tcHNpbTB1WHdteEt2NjJ60gFuQVVfeXFMUEZ5OF9FcG1TVUFwN3c0SnNCeklLeV81bzkyM2VQOVc3d0hsbW1uel9VNkp1Q21WMDlBaEItamJLR3VCbHBDcjVEbjBsRnJsd1lGbF9oNU5fWGNkRVl5QTNQMUdDQ2xuMEU1cUJjbWc?oc=5",
      "source": "구글 뉴스 경제"
     },
@@ -1278,15 +1278,15 @@
      "source": "구글 뉴스 경제"
     },
     {
-     "title": "SK하닉 '60조' 美 공장 왜 철회했나…ADR 주가 7%대 하락 - 한국경제",
-     "summary": "SK하닉 '60조' 美 공장 왜 철회했나…ADR 주가 7%대 하락 한국경제 \"SK하이닉스, 미 뉴욕주 60조 원 규모 낸드 공장 계획 철회\" MBC 뉴스 \"SK하이닉스, 60조 미국 공장 계획 철회\" JTBC 美 공장 지으려다 中 허가에 막혀…SK하이",
-     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0zRWpYakZtOWZLeVoxOFE0S09fbm1LdkRUMHFsODFwWVNIaFZadGlKNkhxcnNUT2Z4VEcySDVaWEFUQlFfS0stYjU0aFlGUW5xWUFxVzcxQjVJdw?oc=5",
+     "title": "\"삼성전자, 美 냉각업체 모덱서스 인수 막바지\" - 연합뉴스",
+     "summary": "\"삼성전자, 美 냉각업체 모덱서스 인수 막바지\" 연합뉴스 \"삼성전자, 美 냉각업체 모덱서스 인수 근접\"...성사 땐 최대 규모 해외 M&A 조선일보 삼성전자, 역대 최대 '빅딜' 임박…데이터센터 냉각업체 현금 인수 머니투데이 삼성전자, 모덱서스 인수설",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5WSmNYWGlpMExlOGlHd1R6WWJRRDJSbGo5Y3FRZE5QMWZwYjhxNVBHR3JicFFUVXNOS3c5R1lCdjlBTkR5dW1ZQ3hWRmlxTDBGM3pOMUhzYUE1YmPSAWBBVV95cUxNVk0xMUw0bk1NQXVvVmVhLXNCR2w2WXFueHJaOWttT25RcE9rTTA1MmNnUjNrQnM5TFAtTFJ6eDltNlA5RHdYU2NtSE43a0RsUGVSVWxmSnZFc2g1c2FQSWs?oc=5",
      "source": "구글 뉴스 경제"
     },
     {
-     "title": "\"중국 연계 해커들, AI 활용해 미 CIA·FBI 등 잇따라 해킹\" - MBC 뉴스",
-     "summary": "\"중국 연계 해커들, AI 활용해 미 CIA·FBI 등 잇따라 해킹\" MBC 뉴스 AI 활용한 미국 정부망 사이버 공격에 보안 우려 확산 Investing.com 한국어 “뚫어라 한마디에 17분” 양봉열 대표, AI 자율 방어·앱 로그 확보 주문 보안",
-     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE16RHNUN25xTEk5UWI5dEJfY2ZmT21pa1lUUWY0WkpOaFB6bW90YXpDdUlqaEdaUV85TVJ3Z09BWWJOdEd2NUwtUkdScmhTb3Nsc2RWVE5jR0x4QlQ3T05GOTBQVlpQZDRSNTBhWlRWc21Dblpj0gF0QVVfeXFMTTVCclY2OHJxMk1qaDdvYV9hVVhpR2p6OEZrR21aa0RSLXhvV0loaWhBOG1TM1BTbHBPU1ZndTluTnJqa2JzVU9wdXJ1QnhKNUZtaXRGQ3FIak9RZjJCRF81RWpWc25SUkdLUEU0bi11cjJseUY?oc=5",
+     "title": "\"SK하이닉스, 미 뉴욕주 60조 원 규모 낸드 공장 계획 철회\" - MBC 뉴스",
+     "summary": "\"SK하이닉스, 미 뉴욕주 60조 원 규모 낸드 공장 계획 철회\" MBC 뉴스 \"SK하이닉스, 60조 미국 공장 계획 철회\" JTBC 로이터 “SK하이닉스, 美 60조원 규모 낸드 공장 계획 철회” 국민일보 美 공장 지으려다 中 허가에 막혀…SK하이닉",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1sUVpPVmZCM2lhZS1OTFB3SlZpWUQ0T3RvbUxuekNPNUIwNkdhbHdycjJiR2tpRG5DQ2pxQnY0YW1qZF9XdHVuOWVqdGVFTTc0eG0zamZYU015UVNPOXJHMFhBaGFfY1BCYUVnSEVtT2RNYk5w0gF0QVVfeXFMUEktZFgwTm5XT2JiMElBV0pmb3RwRmYtZjc0MFJlOEllM1BMOW83VXpmbjhrLVhqMDVzcTh6alltYi1NYWRjSjhEOVBSTWt0ZU84VjI1cURRek1LUGttMU1PX2xVb1lsYTdRcTEzb0dJYWEtVlg?oc=5",
      "source": "구글 뉴스 경제"
     },
     {
@@ -1339,7 +1339,7 @@
     }
    ],
    "count": 32,
-   "generated_at": "2026-12-05T14:00:27+09:00"
+   "generated_at": "2026-12-05T14:09:24+09:00"
   },
   "travel": {
    "label": "✈️ 세계 신기한 곳·여행",
@@ -1489,21 +1489,21 @@
      "source": "구글 뉴스 여행"
     },
     {
-     "title": "놀유니버스, 여행 AI 에이전트 'AI노리' 정식 출시 - 전자신문",
-     "summary": "놀유니버스, 여행 AI 에이전트 'AI노리' 정식 출시 전자신문",
-     "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5CYXpsWkVsR2h3Vk1OazVyenFxVnM1TU9PS1ZpaXc2ak8tSFRHZ1hCRjRWWWZIU3Fmb1VtTWN3Ni1uQi1reTFaMlcxWWdMZw?oc=5",
+     "title": "AI 에이전트 경험은 이렇게…놀 '여행'·카카오 '마켓' 출시 - 전자신문",
+     "summary": "AI 에이전트 경험은 이렇게…놀 '여행'·카카오 '마켓' 출시 전자신문",
+     "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9Ub0UyNFZEQ0RuZGo0Nk4tX0FMQXVqOWNxSWtvMkkyeGhPZzEtSmxIeERqQ3J2V0RRRFE5cnZQYldSc3Zaai1GY0t2emFfZw?oc=5",
      "source": "구글 뉴스 여행"
     },
     {
-     "title": "[똑똑한여행] 하나투어, 트립닷컴, 레고랜드, NOL, 아야나 빌라스 발리, 파르나스호텔앤리조트, 소노인터내셔널, 파라다이스세가사미 - 에너지경제신문",
-     "summary": "[똑똑한여행] 하나투어, 트립닷컴, 레고랜드, NOL, 아야나 빌라스 발리, 파르나스호텔앤리조트, 소노인터내셔널, 파라다이스세가사미 에너지경제신문",
-     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBnVVo3aW1PNmhWREZVUlRQdW1Qc3ZUZFpuTDRwNHhsc0c0Z3AzSVNJekJ4QzVZdE1oQW1tNUROampzaXZOZUFQTGtkUm1PMVRlbWVFT1lLRnVLNFU?oc=5",
+     "title": "정부가 만든 'AI 에이전트 장터' 나온다…AI 여행서비스도 출시 - 연합뉴스",
+     "summary": "정부가 만든 'AI 에이전트 장터' 나온다…AI 여행서비스도 출시 연합뉴스",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9LemduVlJEaUlqLTd2ZU93Q3QtYTNJZHRWWE5fUTRrYk8yNHIwd3Z0Mkk0OWZtZC1ERXZISlJwX2FzWEo5eVFiWFYtanA1ZHRVNWtfS2tFbndkcDA?oc=5",
      "source": "구글 뉴스 여행"
     },
     {
-     "title": "AI 에이전트 장터 열린다…여행 계획부터 항공·숙박 예약까지 AI로 - 뉴시스",
-     "summary": "AI 에이전트 장터 열린다…여행 계획부터 항공·숙박 예약까지 AI로 뉴시스",
-     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE81WmJCSFFickk1Z0owcC03TVpHdzZVdnhNbi1zdWxjdXlpZ0lPWmJWeXdHVFMwdnlLenFrdGhOZVFaSllVdGRiREM1SVUyVFR6Uk1nLWl6azR3bTBEY2Z6UdIBeEFVX3lxTFBOT2wyZFRsZ2dZcWhVYm50MEhobTZDZHhYWGZrdjdsb3FMRVZSVWhfTVZ0RmVRM2dFRDRNZ1daZU9CeWVuWTQtcHhkQUdiSVhjbEw2RF9jRnhWZUgxXzhLWlkyaUJ5SWxTYWlsSDZ1WFJrWGY2dFo3bg?oc=5",
+     "title": "놀유니버스, 여행 일정부터 상품 예약까지 지원하는 AI 서비스 출시 - 로이슈",
+     "summary": "놀유니버스, 여행 일정부터 상품 예약까지 지원하는 AI 서비스 출시 로이슈",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1xMFg1OGJ2alQ1bjB5dkpGTmxJRnM2bTVEdlhfdmQtRG1INEpyc0RpU0xycko4bDlxVU51SGQ5d25Rdk1SY0Y0X2R6RFl3VHI5OW12NHJfd29SNlM1TndjWDVKNlZKLVdEQ2hfQUZxVVUycEdyX3p1T3RB?oc=5",
      "source": "구글 뉴스 여행"
     },
     {
@@ -1526,7 +1526,7 @@
     }
    ],
    "count": 30,
-   "generated_at": "2026-12-05T14:00:29+09:00"
+   "generated_at": "2026-12-05T14:09:26+09:00"
   },
   "life": {
    "label": "💡 생활 상식·꿀팁",
@@ -1743,7 +1743,7 @@
     }
    ],
    "count": 35,
-   "generated_at": "2026-12-05T14:00:29+09:00"
+   "generated_at": "2026-12-05T14:09:26+09:00"
   }
  },
  "totals": {
