@@ -20,6 +20,7 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 import requests
 
@@ -188,6 +189,43 @@ def category_tasks(cat: str) -> list:
     return []
 
 
+def looks_like_feed_url(url: str) -> bool:
+    return (
+        not url
+        or "trending/rss" in url
+        or re.search(r"/rss(\?|$)", url) is not None
+        or url.rstrip("/") in (
+            "https://trends.google.com",
+            "https://news.google.com",
+            "https://news.hada.io",
+        )
+    )
+
+
+def fix_links(items: list[dict]) -> list[dict]:
+    """원문 링크가 피드 주소뿐인 항목은 검색 페이지로 돌린다.
+
+    구글 트렌드는 급상승 검색어만 주고 기사 링크를 주지 않으므로, 제목으로
+    검색 결과를 열어 주지 않으면 '원문 보기'가 RSS 주소만 열게 된다.
+    """
+    out = []
+    for it in items:
+        url = (it.get("url") or "").strip()
+        if looks_like_feed_url(url):
+            title = it.get("title") or ""
+            src = it.get("source") or ""
+            term = re.sub(r"^\[[^\]]*\]\s*", "", title).strip()
+            q = quote(term)
+            if "구글 트렌드 KR" in src or "구글 뉴스 KR" in src:
+                it["url"] = f"https://www.google.com/search?hl=ko&gl=kr&q={q}"
+            else:
+                it["url"] = f"https://www.google.com/search?hl=en&gl=us&q={q}"
+            if not it.get("summary"):
+                it["summary"] = "급상승 검색어 — 검색 결과로 바로 연결합니다" if "트렌드" in src else "검색 결과로 바로 연결합니다"
+        out.append(it)
+    return out
+
+
 def fetch_category(cat: str) -> list[dict]:
     print(f"[{cat}] 수집 중...")
     raw_items: list[dict] = []
@@ -211,7 +249,7 @@ def fetch_category(cat: str) -> list[dict]:
         it["summary"] = (it.get("summary") or "").strip()
         it["url"] = (it.get("url") or "").strip()
         out.append(it)
-    return out
+    return fix_links(out)
 
 
 def load_previous() -> dict:
