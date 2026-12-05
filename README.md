@@ -12,11 +12,11 @@ GitHub Pages 정적 사이트로 옮긴 버전입니다. 모든 항목의 **원�
 | 경로 | 설명 |
 | --- | --- |
 | `index.html` | 모바일 퍼스트 웹앱 (9개 분야 탭 · 검색 · 중복 숨기기 · 선택 후 제목+링크 복사) |
-| `data/feeds.json` | 9개 분야 최신 피드 (2시간마다 자동 갱신) |
+| `data/feeds.json` | 9개 분야 최신 피드 (요청 시 갱신) |
 | `data/notion.json` | 노션 중복 방지 대장 제목 목록 (제목 + 구분만) |
 | `scripts/fetch_feeds.py` | 피드 수집기 — `miniapps/topic-finder/app.py` 의 수집 로직 이식 |
 | `scripts/build_notion.py` | 노션 대장 → `data/notion.json` (로컬에서 `notion` CLI 로 실행) |
-| `workflow/update-feeds.yml` | 매 2시간 + 수동 실행으로 `data/feeds.json` 갱신·커밋 (`.github/workflows/` 에 그대로 붙여넣어 등록) |
+| `workflow/update-feeds.yml` | 매 2시간 + 수동 실행용 워크플로 사본 (현재 저장소에서는 Actions에서 **수동 실행 전용으로 사용**) |
 | `manifest.json`, `sw.js` | PWA 메타 + 오프라인 캐시 |
 
 ## 분야
@@ -45,10 +45,9 @@ GitHub Pages 정적 사이트로 옮긴 버전입니다. 모든 항목의 **원�
 
 ## 갱신
 
-- 피드: GitHub Actions 가 2시간마다 `data/feeds.json` 을 새로 받아 커밋 → Pages 자동 반영.
-  워크플로 원본은 `workflow/update-feeds.yml` 에 두었습니다. 저장소 웹에서 **Add file → Create new file** 로
-  `.github/workflows/update-feeds.yml` 을 만들어 이 내용을 붙여넣으면 2시간 자동 갱신이 시작됩니다
-  (Pickle GitHub 앱은 `workflows` 권한이 없어 `.github/workflows/` 파일만 직접 push 할 수 없습니다).
+- 피드: 지금은 **필요할 때 갱신**합니다. `python scripts/fetch_feeds.py` 로 `data/feeds.json` 을 새로 받아
+  커밋·push 하면 Pages 에 바로 반영됩니다. (2시간 자동 갱신은 워크플로의 `schedule` 로 켜고 끌 수 있고,
+  현재는 커밋 기록만 쌓이는 걸 피하려고 꺼 둔 상태입니다.)
 - 노션 목록: Actions 에서는 `notion` CLI 인증이 없으므로 **로컬에서 수동 갱신**합니다.
 
 ```bash

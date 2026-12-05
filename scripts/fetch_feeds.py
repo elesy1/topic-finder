@@ -263,7 +263,6 @@ FEEDS: dict[str, list[tuple[str, str, int]]] = {
         ("LiveScience Animals", "https://www.livescience.com/feeds/tag/animals", 8),
         ("ScienceDaily 동물·식물", "https://www.sciencedaily.com/rss/plants_animals.xml", 8),
         ("Earth.com", "https://www.earth.com/feed/", 6),
-        ("Discover Magazine", "https://www.discovermagazine.com/rss/all", 5),
     ],
     "space": [
         ("NASA Breaking News", "https://www.nasa.gov/news-release/feed/", 7),
@@ -323,6 +322,7 @@ BACKUP_FEEDS: dict[str, list[tuple[str, str, int]]] = {
         ("구글 뉴스 주요뉴스", "https://news.google.com/rss/headlines/section/topic/NATION?hl=ko&gl=KR&ceid=KR:ko", 6),
     ],
     "wildlife": [
+        ("Discover Magazine", "https://www.discovermagazine.com/rss/all", 6),
         ("LiveScience 전체", "https://www.livescience.com/feeds/all", 6),
         ("One Green Planet", "https://www.onegreenplanet.org/feed/", 6),
         ("Phys.org 생물", "https://phys.org/rss-feed/biology-news/", 6),
