@@ -11,8 +11,8 @@ GitHub Pages 정적 사이트로 옮긴 버전입니다. 모든 항목의 **원�
 
 | 경로 | 설명 |
 | --- | --- |
-| `index.html` | 모바일 퍼스트 웹앱 (4개 분야 탭 · 검색 · 중복 숨기기 · 선택 후 제목+링크 복사) |
-| `data/feeds.json` | 4개 분야 최신 피드 (2시간마다 자동 갱신) |
+| `index.html` | 모바일 퍼스트 웹앱 (9개 분야 탭 · 검색 · 중복 숨기기 · 선택 후 제목+링크 복사) |
+| `data/feeds.json` | 9개 분야 최신 피드 (2시간마다 자동 갱신) |
 | `data/notion.json` | 노션 중복 방지 대장 제목 목록 (제목 + 구분만) |
 | `scripts/fetch_feeds.py` | 피드 수집기 — `miniapps/topic-finder/app.py` 의 수집 로직 이식 |
 | `scripts/build_notion.py` | 노션 대장 → `data/notion.json` (로컬에서 `notion` CLI 로 실행) |
@@ -21,10 +21,21 @@ GitHub Pages 정적 사이트로 옮긴 버전입니다. 모든 항목의 **원�
 
 ## 분야
 
-- 🔥 트렌드 — 구글 트렌드 KR/US, 구글 뉴스 KR
-- 🔬 자연·과학 — ScienceDaily, LiveScience, Phys.org
-- 🕰️ 미스터리·역사 — Atlas Obscura, Mental Floss, 위키백과 오늘의 역사
-- 💡 IT·AI·경제 — GeekNews, Hacker News
+| 탭 | 소스 |
+| --- | --- |
+| 🔥 트렌드 | 구글 트렌드 KR/US, 구글 뉴스 KR·세계 |
+| 🐾 야생동물·자연 | Mongabay, LiveScience Animals, ScienceDaily 동물·식물, Earth.com, Discover Magazine |
+| 🚀 우주·천문·물리 | NASA Breaking News, Space.com, Phys.org 우주/물리, ScienceDaily 우주, Universe Today |
+| 🧠 심리·뇌과학·건강 | ScienceDaily 뇌·심리/건강, PsyPost, Medical Xpress, Greater Good Magazine |
+| 🕰️ 미스터리·역사 | Atlas Obscura, Mental Floss, Smithsonian History, LiveScience Archaeology, 위키백과 오늘의 역사 |
+| 💻 IT·AI·테크 | GeekNews, Hacker News, Ars Technica, TechCrunch AI, The Verge |
+| 💰 경제·주식·재테크 | 한국경제, 매일경제, 연합뉴스 경제, 구글 뉴스 경제, CNBC, MarketWatch |
+| ✈️ 세계 신기한 곳·여행 | Smithsonian Travel, Matador Network, Nomadic Matt, The Points Guy, 구글 뉴스 여행 |
+| 💡 생활 상식·꿀팁 | Lifehacker, Lifehack, Wise Bread, Apartment Therapy, The Kitchn, 구글 뉴스 생활 꿀팁 |
+
+피드는 실제 호출에서 HTTP 200 + 파싱 성공한 소스만 남겼습니다. 주 피드가 죽어 한 분야가
+20건을 못 채우면 `scripts/fetch_feeds.py` 의 `BACKUP_FEEDS` 에서 예비 소스를 더 당깁니다.
+분야당 최대 35건, 전체 200건 이상을 유지합니다.
 
 ## 중복 대조 방식
 

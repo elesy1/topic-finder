@@ -59,14 +59,34 @@
   .search input::placeholder{color:var(--muted)}
   .search .clr{border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;padding:0 2px;display:none}
   .search.has-q .clr{display:block}
-  .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+  .tabs-wrap{position:relative}
+  .tabs{
+    display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+    padding:1px 1px 3px;scroll-behavior:smooth;scroll-snap-type:x proximity;
+    overscroll-behavior-x:contain;
+  }
   .tabs::-webkit-scrollbar{display:none}
+  .tabs-wrap::after{
+    content:"";position:absolute;top:0;right:-1px;bottom:3px;width:26px;pointer-events:none;
+    background:linear-gradient(to right,transparent,var(--bg));opacity:0;transition:opacity .18s;
+  }
+  .tabs-wrap.can-right::after{opacity:1}
   .tab{
-    flex:0 0 auto;border:1px solid var(--border);background:var(--surface-alt);color:var(--muted);
+    flex:0 0 auto;scroll-snap-align:center;white-space:nowrap;
+    border:1px solid var(--border);background:var(--surface-alt);color:var(--muted);
     font-family:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:5px;
   }
   .tab.active{background:var(--accent);color:#fff;border-color:transparent}
-  .tab .n{font-weight:600;opacity:.8;font-size:11.5px;margin-left:3px}
+  .tab .n{
+    font-weight:700;opacity:.72;font-size:11px;line-height:1;
+    padding:2px 5px;border-radius:999px;background:rgba(107,114,128,.14);
+    font-variant-numeric:tabular-nums;min-width:16px;text-align:center;
+  }
+  .tab .n:empty{display:none}
+  .tab.active .n{opacity:1;background:rgba(255,255,255,.24)}
+  .tab.zero{opacity:.55}
   .bar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
   .toggle{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;user-select:none}
   .toggle input{appearance:none;width:34px;height:20px;border-radius:999px;background:var(--border);position:relative;cursor:pointer;transition:background .15s}
@@ -170,11 +190,18 @@
       <button class="clr" id="clr" type="button" aria-label="지우기">×</button>
     </div>
 
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-cat="trend">🔥 트렌드<span class="n" id="n-trend"></span></button>
-      <button class="tab" data-cat="nature">🔬 자연·과학<span class="n" id="n-nature"></span></button>
-      <button class="tab" data-cat="mystery">🕰️ 미스터리·역사<span class="n" id="n-mystery"></span></button>
-      <button class="tab" data-cat="tech">💡 IT·AI·경제<span class="n" id="n-tech"></span></button>
+    <div class="tabs-wrap" id="tabsWrap">
+      <div class="tabs" id="tabs" role="tablist" aria-label="소재 분야">
+        <button class="tab active" data-cat="trend">🔥 트렌드<span class="n" id="n-trend"></span></button>
+        <button class="tab" data-cat="wildlife">🐾 야생동물·자연<span class="n" id="n-wildlife"></span></button>
+        <button class="tab" data-cat="space">🚀 우주·천문·물리<span class="n" id="n-space"></span></button>
+        <button class="tab" data-cat="mind">🧠 심리·뇌과학·건강<span class="n" id="n-mind"></span></button>
+        <button class="tab" data-cat="mystery">🕰️ 미스터리·역사<span class="n" id="n-mystery"></span></button>
+        <button class="tab" data-cat="tech">💻 IT·AI·테크<span class="n" id="n-tech"></span></button>
+        <button class="tab" data-cat="economy">💰 경제·주식·재테크<span class="n" id="n-economy"></span></button>
+        <button class="tab" data-cat="travel">✈️ 세계 신기한 곳·여행<span class="n" id="n-travel"></span></button>
+        <button class="tab" data-cat="life">💡 생활 상식·꿀팁<span class="n" id="n-life"></span></button>
+      </div>
     </div>
 
     <div class="bar-row">
@@ -182,7 +209,7 @@
       <button class="refresh" id="reload" type="button">↻ 피드 새로고침</button>
     </div>
 
-    <div class="info" id="info">분야를 고르면 최신 소재를 가져와 노션 438건과 대조해요.</div>
+    <div class="info" id="info">9개 분야의 최신 소재를 노션 대장과 대조해요.</div>
   </div>
 
   <div class="dup-panel" id="dupPanel"></div>
@@ -226,12 +253,17 @@
 
   const FEEDS_URL = "data/feeds.json";
   const NOTION_URL = "data/notion.json";
-  const CAT_ORDER = ["trend", "nature", "mystery", "tech"];
+  const CAT_ORDER = ["trend", "wildlife", "space", "mind", "mystery", "tech", "economy", "travel", "life"];
   const CAT_LABEL = {
     trend: "🔥 트렌드",
-    nature: "🔬 자연·과학",
+    wildlife: "🐾 야생동물·자연",
+    space: "🚀 우주·천문·물리",
+    mind: "🧠 심리·뇌과학·건강",
     mystery: "🕰️ 미스터리·역사",
-    tech: "💡 IT·AI·경제",
+    tech: "💻 IT·AI·테크",
+    economy: "💰 경제·주식·재테크",
+    travel: "✈️ 세계 신기한 곳·여행",
+    life: "💡 생활 상식·꿀팁",
   };
   const KEY_PICKS = "topic_finder_pages_picks_v1";
   const KEY_CAT = "topic_finder_pages_cat_v1";
@@ -248,6 +280,7 @@
   const $ = (id) => document.getElementById(id);
   const els = {
     meta: $("meta"), search: $("search"), q: $("q"), clr: $("clr"), tabs: $("tabs"),
+    tabsWrap: $("tabsWrap"),
     hideDup: $("hideDup"), reload: $("reload"), info: $("info"), dupPanel: $("dupPanel"),
     list: $("list"), bottom: $("bottom"), bCount: $("bCount"), bSub: $("bSub"),
     bClear: $("bClear"), bCopy: $("bCopy"), toast: $("toast"), modalBg: $("modalBg"),
@@ -365,20 +398,43 @@
     const c = state.notion.counts || {};
     const g = (state.feeds && (state.feeds.generated_at_kst || state.feeds.generated_at)) || "";
     const total = c.total || (state.notion.items || []).length;
-    els.meta.innerHTML = `노션 대장 <b>${total}</b>건<br>${g ? "피드 " + esc(g) : "피드 없음"}`;
+    const feedsTotal = (state.feeds && state.feeds.total) || 0;
+    els.meta.innerHTML = `노션 대장 <b>${total}</b>건<br>${g ? "피드 " + esc(g) + (feedsTotal ? ` · <b>${feedsTotal}</b>건` : "") : "피드 없음"}`;
 
-    if (state.feeds && state.feeds.totals) {
-      for (const cat of CAT_ORDER) {
-        const el = document.getElementById("n-" + cat);
-        if (el) el.textContent = state.feeds.totals[cat] || 0;
-      }
+    const cats = (state.feeds && state.feeds.categories) || {};
+    const totals = (state.feeds && state.feeds.totals) || {};
+    for (const cat of CAT_ORDER) {
+      const tab = els.tabs.querySelector(`.tab[data-cat="${cat}"]`);
+      if (!tab) continue;
+      // 서버가 준 라벨(이모지 포함)이 있으면 그대로 쓴다
+      const label = (cats[cat] && cats[cat].label) || CAT_LABEL[cat] || cat;
+      const n = tab.querySelector(".n");
+      const count = totals[cat] != null ? totals[cat] : (cats[cat] ? (cats[cat].items || []).length : 0);
+      if (tab.firstChild && tab.firstChild.nodeType === 3) tab.firstChild.nodeValue = label;
+      if (n) n.textContent = count ? count : "";
+      tab.classList.toggle("zero", !count);
+    }
+    updateTabOverflow();
+  }
+
+  /* 탭 바 가로 스크롤 — 끝에 닿으면 오른쪽 페이드를 감춘다 */
+  function updateTabOverflow() {
+    const t = els.tabs;
+    const more = t.scrollWidth - t.clientWidth - t.scrollLeft > 4;
+    els.tabsWrap.classList.toggle("can-right", more);
+  }
+
+  function scrollActiveTabIntoView() {
+    const tab = els.tabs.querySelector(`.tab[data-cat="${state.cat}"]`);
+    if (tab && tab.scrollIntoView) {
+      tab.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
     }
   }
 
   /* ---------- 렌더 ---------- */
   function currentItems() {
     if (!state.feeds || !state.feeds.categories) return [];
-    const c = state.feeds.categories[state.cat] || state.feeds.categories.history;
+    const c = state.feeds.categories[state.cat];
     return (c && c.items) || [];
   }
 
@@ -537,9 +593,12 @@
       btn.classList.add("active");
       state.cat = btn.getAttribute("data-cat");
       try { localStorage.setItem(KEY_CAT, state.cat); } catch (e) {}
+      scrollActiveTabIntoView();
       render();
     });
   });
+  els.tabs.addEventListener("scroll", updateTabOverflow, { passive: true });
+  window.addEventListener("resize", updateTabOverflow);
 
   let qTimer = null;
   els.q.addEventListener("input", () => {
@@ -584,6 +643,8 @@
   els.tabs.querySelectorAll(".tab").forEach((b) => {
     b.classList.toggle("active", b.getAttribute("data-cat") === state.cat);
   });
+  updateTabOverflow();
+  scrollActiveTabIntoView();
   renderBottom();
   loadData(true);
 

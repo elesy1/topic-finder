@@ -1,6 +1,6 @@
 /* 소재 발굴 · 중복 체크 — 오프라인에서도 마지막으로 받은 피드를 보여준다.
    HTML/JSON 은 네트워크 우선(최신 유지), 실패 시 캐시로 폴백. */
-const CACHE = "topic-finder-v1";
+const CACHE = "topic-finder-v2";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (e) => {
