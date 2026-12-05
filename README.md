@@ -1,0 +1,50 @@
+# topic-finder (GitHub Pages)
+
+쇼츠·릴스 소재 발굴 + 노션 중복 대조 정적 웹앱.
+→ https://elesy1.github.io/topic-finder/
+
+미니앱(피클 웹뷰)에서 외부 원문 링크가 바로 열리지 않는 문제 때문에, 브라우저에서 여는
+GitHub Pages 정적 사이트로 옮긴 버전입니다. 모든 항목의 **원문 보기 ↗** 는
+`target="_blank" rel="noopener noreferrer"` 링크라 터치하면 새 탭에서 바로 열립니다.
+
+## 구성
+
+| 경로 | 설명 |
+| --- | --- |
+| `index.html` | 모바일 퍼스트 웹앱 (4개 분야 탭 · 검색 · 중복 숨기기 · 선택 후 제목+링크 복사) |
+| `data/feeds.json` | 4개 분야 최신 피드 (2시간마다 자동 갱신) |
+| `data/notion.json` | 노션 중복 방지 대장 제목 목록 (제목 + 구분만) |
+| `scripts/fetch_feeds.py` | 피드 수집기 — `miniapps/topic-finder/app.py` 의 수집 로직 이식 |
+| `scripts/build_notion.py` | 노션 대장 → `data/notion.json` (로컬에서 `notion` CLI 로 실행) |
+| `.github/workflows/update-feeds.yml` | 매 2시간 + 수동 실행으로 `data/feeds.json` 갱신·커밋 |
+| `manifest.json`, `sw.js` | PWA 메타 + 오프라인 캐시 |
+
+## 분야
+
+- 🔥 트렌드 — 구글 트렌드 KR/US, 구글 뉴스 KR
+- 🔬 자연·과학 — ScienceDaily, LiveScience, Phys.org
+- 🕰️ 미스터리·역사 — Atlas Obscura, Mental Floss, 위키백과 오늘의 역사
+- 💡 IT·AI·경제 — GeekNews, Hacker News
+
+## 중복 대조 방식
+
+`miniapps/topic-finder/app.py` 의 `tokenize` + `find_duplicate` 규칙을 브라우저 JS로 이식했습니다.
+제목·요약에서 한글 2자 이상 / 영문 3자 이상 토큰을 뽑아 불용어를 빼고, 노션 대장 제목과
+**토큰 2개 이상 겹치면 중복**으로 봅니다(노션 제목이 한 토큰뿐이면 그 1개가 겹칠 때).
+
+## 갱신
+
+- 피드: GitHub Actions 가 2시간마다 `data/feeds.json` 을 새로 받아 커밋 → Pages 자동 반영.
+- 노션 목록: Actions 에서는 `notion` CLI 인증이 없으므로 **로컬에서 수동 갱신**합니다.
+
+```bash
+notion pages inspect 42766b44-06eb-81e3-a3aa-c090a520ffff   # 쇼츠·릴스 대장
+notion pages inspect 41d66b44-06eb-8112-a5d7-fa3d5d614dc6   # 인스타 중복 방지 목록
+python scripts/build_notion.py
+git add data/notion.json && git commit -m "chore: update notion list" && git push
+```
+
+## 프라이버시
+
+공개 저장소입니다. `data/notion.json` 에는 **소재 제목과 구분(쇼츠/인스타)만** 담고,
+핸들·전화번호·이메일·URL·메모·담당자·상태는 스크립트에서 걸러 넣지 않습니다.

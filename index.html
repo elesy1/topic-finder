@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>소재 발굴 · 중복 체크</title>
+<meta name="description" content="쇼츠·릴스 소재 발굴과 노션 중복 대조 — 원문은 새 탭에서 바로 열립니다." />
+<meta name="theme-color" content="#2563eb" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="소재발굴" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<style>
+  :root{
+    --bg:#f4f5f8; --surface:#fff; --surface-alt:#f8f9fc; --border:#e2e6ee;
+    --text:#111827; --muted:#6b7280; --accent:#2563eb; --accent-soft:rgba(37,99,235,.10);
+    --green:#059669; --green-soft:rgba(5,150,105,.12); --amber:#b45309;
+    --amber-soft:rgba(217,119,6,.14); --shadow:0 2px 10px rgba(17,24,39,.05);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0d1117; --surface:#161b22; --surface-alt:#1c222b; --border:#2a313c;
+      --text:#f0f6fc; --muted:#8b949e; --accent:#4f8cf7; --accent-soft:rgba(79,140,247,.18);
+      --green:#34d399; --green-soft:rgba(52,211,153,.16); --amber:#fbbf24;
+      --amber-soft:rgba(251,191,36,.16); --shadow:0 4px 16px rgba(0,0,0,.35);
+    }
+    :root{ --amber:#e8b23a; }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    line-height:1.5;font-size:15px;
+    padding:12px 12px calc(96px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+  .top{
+    position:sticky;top:0;z-index:10;background:var(--bg);
+    padding:8px 0 10px;display:flex;flex-direction:column;gap:9px;
+  }
+  .brand-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .brand{font-size:16px;font-weight:800;letter-spacing:-.2px}
+  .meta{font-size:11.5px;color:var(--muted);font-weight:600;text-align:right;line-height:1.35}
+  .meta b{color:var(--text)}
+  .search{
+    display:flex;align-items:center;gap:8px;background:var(--surface);
+    border:1px solid var(--border);border-radius:13px;padding:0 12px;box-shadow:var(--shadow);
+  }
+  .search svg{flex-shrink:0;opacity:.5}
+  .search input{
+    flex:1;min-width:0;border:0;background:transparent;color:var(--text);
+    font-family:inherit;font-size:15px;padding:11px 0;outline:none;
+  }
+  .search input::placeholder{color:var(--muted)}
+  .search .clr{border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;padding:0 2px;display:none}
+  .search.has-q .clr{display:block}
+  .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;border:1px solid var(--border);background:var(--surface-alt);color:var(--muted);
+    font-family:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer;
+  }
+  .tab.active{background:var(--accent);color:#fff;border-color:transparent}
+  .tab .n{font-weight:600;opacity:.8;font-size:11.5px;margin-left:3px}
+  .bar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .toggle{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;user-select:none}
+  .toggle input{appearance:none;width:34px;height:20px;border-radius:999px;background:var(--border);position:relative;cursor:pointer;transition:background .15s}
+  .toggle input:checked{background:var(--green)}
+  .toggle input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+  .toggle input:checked::after{transform:translateX(14px)}
+  .refresh{
+    border:1px solid var(--border);background:var(--surface);color:var(--text);
+    font-family:inherit;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:10px;cursor:pointer;
+  }
+  .refresh:disabled{opacity:.55;cursor:wait}
+  .info{font-size:12px;color:var(--muted);font-weight:600;padding:0 2px}
+  .dup-panel{
+    display:none;background:var(--amber-soft);border:1px solid transparent;border-radius:12px;
+    padding:10px 12px;font-size:13px;
+  }
+  .dup-panel.show{display:block}
+  .dup-panel h4{margin:0 0 6px;font-size:12.5px;color:var(--amber);letter-spacing:.2px}
+  .dup-panel ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+  .dup-panel li{font-size:13px;color:var(--text);line-height:1.4;word-break:break-word}
+  .dup-panel li span{font-size:11px;color:var(--amber);font-weight:700;margin-right:5px}
+  .dup-panel .none{color:var(--green);font-weight:700}
+  .list{display:flex;flex-direction:column;gap:8px}
+  .card{
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:12px 14px;display:flex;flex-direction:column;gap:7px;box-shadow:var(--shadow);
+  }
+  .card.picked{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .card.dup{opacity:.92}
+  .c-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .src{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+  .badge{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--amber-soft);color:var(--amber)}
+  .grow{flex:1}
+  .pick{
+    border:1px solid var(--border);background:var(--surface-alt);color:var(--text);
+    font-family:inherit;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer;
+  }
+  .card.picked .pick{background:var(--accent);color:#fff;border-color:transparent}
+  h3.t{margin:0;font-size:14.5px;font-weight:700;line-height:1.42;word-break:break-word}
+  p.d{margin:0;font-size:12.5px;color:var(--muted);word-break:break-word}
+  .c-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .dupwhy{font-size:11.5px;color:var(--amber);font-weight:600;word-break:break-word;flex:1;min-width:0}
+  .open{
+    font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);
+    text-decoration:none;padding:6px 11px;border-radius:9px;white-space:nowrap;
+  }
+  .empty{
+    text-align:center;padding:30px 16px;color:var(--muted);font-size:13.5px;
+    background:var(--surface);border:1px dashed var(--border);border-radius:14px;
+  }
+  .skeleton{height:76px;border-radius:14px;background:linear-gradient(90deg,var(--surface),var(--surface-alt),var(--surface));background-size:200% 100%;animation:sh 1.2s infinite}
+  @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  .bottom{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;
+    background:var(--surface);border-top:1px solid var(--border);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    align-items:center;gap:8px;justify-content:space-between;
+    box-shadow:0 -4px 14px rgba(0,0,0,.06);
+  }
+  .bottom.show{display:flex}
+  .b-left{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .b-count{font-size:13px;font-weight:800}
+  .b-sub{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:46vw}
+  .b-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .btn-clear{border:1px solid var(--border);background:var(--surface-alt);color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:700;padding:9px 11px;border-radius:10px;cursor:pointer}
+  .btn-copy{border:0;background:var(--green);color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;padding:10px 15px;border-radius:10px;cursor:pointer;white-space:nowrap}
+  .btn-copy:active{transform:scale(.98)}
+  .toast{
+    position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
+    background:#111827;color:#fff;font-size:13px;font-weight:700;padding:9px 15px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:40;max-width:90vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:12px}
+  .modal-bg.show{display:flex}
+  .modal{width:100%;max-width:680px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:9px;margin-bottom:env(safe-area-inset-bottom)}
+  .modal h3{margin:0;font-size:14.5px;font-weight:800}
+  .modal p{margin:0;font-size:12.5px;color:var(--muted)}
+  .modal textarea{
+    width:100%;min-height:150px;border:1px solid var(--border);border-radius:10px;background:var(--surface-alt);
+    color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;padding:10px;line-height:1.55;resize:vertical;
+  }
+  .modal-foot{display:flex;justify-content:flex-end;gap:8px}
+  .modal-foot button{border:1px solid var(--border);background:var(--surface-alt);color:var(--text);font-family:inherit;font-size:13px;font-weight:700;padding:9px 14px;border-radius:10px;cursor:pointer}
+  .modal-foot .primary{background:var(--accent);color:#fff;border-color:transparent}
+  footer{font-size:11.5px;color:var(--muted);text-align:center;padding:14px 4px 4px}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand-row">
+      <div class="brand">🌐 소재 발굴 · 중복 체크</div>
+      <div class="meta" id="meta">불러오는 중…</div>
+    </div>
+
+    <div class="search" id="search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="키워드 입력 — 노션 대장과 바로 대조" />
+      <button class="clr" id="clr" type="button" aria-label="지우기">×</button>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="trend">🔥 트렌드<span class="n" id="n-trend"></span></button>
+      <button class="tab" data-cat="nature">🔬 자연·과학<span class="n" id="n-nature"></span></button>
+      <button class="tab" data-cat="mystery">🕰️ 미스터리·역사<span class="n" id="n-mystery"></span></button>
+      <button class="tab" data-cat="tech">💡 IT·AI·경제<span class="n" id="n-tech"></span></button>
+    </div>
+
+    <div class="bar-row">
+      <label class="toggle"><input type="checkbox" id="hideDup" checked /> 중복 숨기기</label>
+      <button class="refresh" id="reload" type="button">↻ 피드 새로고침</button>
+    </div>
+
+    <div class="info" id="info">분야를 고르면 최신 소재를 가져와 노션 438건과 대조해요.</div>
+  </div>
+
+  <div class="dup-panel" id="dupPanel"></div>
+  <div class="list" id="list">
+    <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+  </div>
+
+  <footer>
+    피드는 2시간마다 자동 갱신 · <a href="https://github.com/elesy1/topic-finder" target="_blank" rel="noopener noreferrer">저장소</a>
+  </footer>
+</div>
+
+<div class="bottom" id="bottom">
+  <div class="b-left">
+    <div class="b-count" id="bCount">선택 0건</div>
+    <div class="b-sub" id="bSub"></div>
+  </div>
+  <div class="b-actions">
+    <button class="btn-clear" id="bClear" type="button">비우기</button>
+    <button class="btn-copy" id="bCopy" type="button">📋 제목+링크 복사</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3>복사할 내용</h3>
+    <p>자동 복사가 막혀 있어요. 아래 상자를 길게 눌러 전체 선택 후 복사해 주세요.</p>
+    <textarea id="modalText" readonly></textarea>
+    <div class="modal-foot">
+      <button type="button" id="modalSelect">전체 선택</button>
+      <button type="button" class="primary" id="modalClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const FEEDS_URL = "data/feeds.json";
+  const NOTION_URL = "data/notion.json";
+  const CAT_ORDER = ["trend", "nature", "mystery", "tech"];
+  const CAT_LABEL = {
+    trend: "🔥 트렌드",
+    nature: "🔬 자연·과학",
+    mystery: "🕰️ 미스터리·역사",
+    tech: "💡 IT·AI·경제",
+  };
+  const KEY_PICKS = "topic_finder_pages_picks_v1";
+  const KEY_CAT = "topic_finder_pages_cat_v1";
+
+  const STOPWORDS = new Set([
+    "하는","있는","없는","이유","방법","순간","진짜","사실","우리","세계",
+    "가장","대한","관련","오늘","최근","한국","미국","일본","중국","영상",
+    "쇼츠","릴스","카드","뉴스","소재","등록","완성","검수","통과","제작",
+    "대기","진행","중복","제외","피크리","메인","참고","비고","상태","근거",
+    "the","and","for","with","that","this","from","are","was","were",
+    "how","why","what","when","new","into","more","than","about"
+  ]);
+
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    meta: $("meta"), search: $("search"), q: $("q"), clr: $("clr"), tabs: $("tabs"),
+    hideDup: $("hideDup"), reload: $("reload"), info: $("info"), dupPanel: $("dupPanel"),
+    list: $("list"), bottom: $("bottom"), bCount: $("bCount"), bSub: $("bSub"),
+    bClear: $("bClear"), bCopy: $("bCopy"), toast: $("toast"), modalBg: $("modalBg"),
+    modalText: $("modalText"), modalSelect: $("modalSelect"), modalClose: $("modalClose"),
+  };
+
+  let state = {
+    cat: "trend",
+    feeds: null,
+    notion: { items: [], counts: { total: 0, shorts: 0, insta: 0 } },
+    query: "",
+    picked: [],
+    dupIndex: null, // notion items + 토큰 캐시
+  };
+
+  /* ---------- 저장 ---------- */
+  try {
+    const p = JSON.parse(localStorage.getItem(KEY_PICKS) || "[]");
+    if (Array.isArray(p)) state.picked = p.filter(x => x && x.title);
+  } catch (e) {}
+  try {
+    const c = localStorage.getItem(KEY_CAT);
+    if (c && CAT_ORDER.includes(c)) state.cat = c;
+  } catch (e) {}
+
+  const savePicks = () => {
+    try { localStorage.setItem(KEY_PICKS, JSON.stringify(state.picked)); } catch (e) {}
+    renderBottom();
+  };
+
+  /* ---------- 유틸 ---------- */
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (m) => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]
+  ));
+
+  const toast = (msg) => {
+    els.toast.textContent = msg;
+    els.toast.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => els.toast.classList.remove("show"), 1800);
+  };
+
+  const hostOf = (url) => {
+    try { return new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return ""; }
+  };
+
+  /* ---------- 중복 대조 (app.py 이식) ---------- */
+  function tokenize(text) {
+    const words = String(text || "").toLowerCase().match(/[가-힣]{2,}|[a-zA-Z]{3,}/g) || [];
+    const out = new Set();
+    for (const w of words) if (!STOPWORDS.has(w)) out.add(w);
+    return out;
+  }
+
+  function buildDupIndex() {
+    state.dupIndex = (state.notion.items || []).map((it) => ({
+      title: it.title,
+      source: it.source,
+      tokens: tokenize(it.title),
+    }));
+  }
+
+  function findDuplicate(title, summary) {
+    if (!state.dupIndex) return null;
+    const cand = tokenize(title + " " + (summary || ""));
+    if (cand.size === 0) return null;
+    for (const item of state.dupIndex) {
+      const nt = item.tokens;
+      if (nt.size === 0) continue;
+      let overlap = 0, longest = "";
+      for (const t of nt) {
+        if (cand.has(t)) { overlap++; if (t.length > longest.length) longest = t; }
+      }
+      if (overlap >= 2 || (nt.size === 1 && overlap === 1 && [...nt][0].length >= 2)) {
+        return { source: item.source, title: item.title, matched: longest };
+      }
+    }
+    return null;
+  }
+
+  /* ---------- 데이터 ---------- */
+  async function loadJSON(url) {
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error(url + " " + res.status);
+    return res.json();
+  }
+
+  async function loadData(showSkeleton) {
+    if (showSkeleton) {
+      els.list.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
+    }
+    els.reload.disabled = true;
+    els.info.textContent = "피드와 노션 대장 불러오는 중…";
+    try {
+      const [feeds, notion] = await Promise.all([
+        loadJSON(FEEDS_URL).catch(() => null),
+        loadJSON(NOTION_URL).catch(() => null),
+      ]);
+      if (feeds) state.feeds = feeds;
+      if (notion && Array.isArray(notion.items) && notion.items.length) {
+        state.notion = notion;
+      }
+      buildDupIndex();
+      paintMeta();
+      render();
+    } catch (e) {
+      els.info.textContent = "불러오기 실패 — 잠시 후 새로고침을 눌러 주세요.";
+      els.list.innerHTML = '<div class="empty">데이터를 불러오지 못했어요.<br>네트워크를 확인하고 「피드 새로고침」을 눌러 주세요.</div>';
+    } finally {
+      els.reload.disabled = false;
+    }
+  }
+
+  function paintMeta() {
+    const c = state.notion.counts || {};
+    const g = (state.feeds && (state.feeds.generated_at_kst || state.feeds.generated_at)) || "";
+    const total = c.total || (state.notion.items || []).length;
+    els.meta.innerHTML = `노션 대장 <b>${total}</b>건<br>${g ? "피드 " + esc(g) : "피드 없음"}`;
+
+    if (state.feeds && state.feeds.totals) {
+      for (const cat of CAT_ORDER) {
+        const el = document.getElementById("n-" + cat);
+        if (el) el.textContent = state.feeds.totals[cat] || 0;
+      }
+    }
+  }
+
+  /* ---------- 렌더 ---------- */
+  function currentItems() {
+    if (!state.feeds || !state.feeds.categories) return [];
+    const c = state.feeds.categories[state.cat] || state.feeds.categories.history;
+    return (c && c.items) || [];
+  }
+
+  const isPicked = (t) => state.picked.some((x) => x.title === t);
+
+  function togglePick(item, dup) {
+    const i = state.picked.findIndex((x) => x.title === item.title);
+    if (i >= 0) state.picked.splice(i, 1);
+    else state.picked.push({
+      title: item.title,
+      url: item.url || "",
+      source: item.source || "",
+      cat: state.cat,
+      dup: dup ? dup.title : "",
+    });
+    savePicks();
+    render();
+  }
+
+  function renderBottom() {
+    const n = state.picked.length;
+    if (!n) { els.bottom.classList.remove("show"); return; }
+    els.bottom.classList.add("show");
+    els.bCount.textContent = `선택 ${n}건`;
+    els.bSub.textContent = state.picked.map((x) => x.title).join(" / ");
+  }
+
+  function renderDupPanel() {
+    const q = state.query.trim();
+    if (!q) { els.dupPanel.classList.remove("show"); els.dupPanel.innerHTML = ""; return; }
+    const qt = tokenize(q);
+    const hits = [];
+    for (const it of state.dupIndex || []) {
+      if (it.title.toLowerCase().includes(q.toLowerCase())) { hits.push(it); continue; }
+      if (qt.size) {
+        let ov = 0;
+        for (const t of it.tokens) if (qt.has(t)) ov++;
+        if (ov >= 1 && (qt.size === 1 || ov >= 2)) hits.push(it);
+      }
+      if (hits.length >= 8) break;
+    }
+    els.dupPanel.classList.add("show");
+    if (!hits.length) {
+      els.dupPanel.innerHTML = `<h4>노션 대장 대조 · "${esc(q)}"</h4><div class="none">겹치는 소재 없음 — 새로 제작 가능 ✓</div>`;
+      return;
+    }
+    els.dupPanel.innerHTML = `<h4>노션 대장에 이미 있음 · ${hits.length}건</h4><ul>` +
+      hits.slice(0, 6).map((h) => `<li><span>${esc(h.source)}</span>${esc(h.title)}</li>`).join("") +
+      `</ul>`;
+  }
+
+  function render() {
+    const items = currentItems();
+    const hideDup = els.hideDup.checked;
+    const q = state.query.trim().toLowerCase();
+    renderDupPanel();
+
+    if (!items.length) {
+      els.info.textContent = "이 분야 피드가 비어 있어요. 「피드 새로고침」을 눌러 보세요.";
+      els.list.innerHTML = '<div class="empty">표시할 소재가 없어요.</div>';
+      return;
+    }
+
+    const rows = [];
+    let dupCount = 0;
+    for (const it of items) {
+      const dup = findDuplicate(it.title, it.summary);
+      if (dup) dupCount++;
+      if (q && !(it.title || "").toLowerCase().includes(q)) continue;
+      if (dup && hideDup && !q) continue;
+      rows.push({ it, dup });
+    }
+
+    const catLabel = CAT_LABEL[state.cat] || state.cat;
+    const base = `새 후보 ${items.length}건 · 중복 ${dupCount}건`;
+    els.info.textContent = q
+      ? `${catLabel} · "${state.query.trim()}" 검색 ${rows.length}건`
+      : `${catLabel} · ${base}${hideDup ? " (중복 숨김)" : ""}`;
+
+    if (!rows.length) {
+      els.list.innerHTML = `<div class="empty">${q ? "이 분야에서는 검색 결과가 없어요. 다른 분야 탭도 확인해 보세요." : "모두 노션 대장과 겹쳐서 숨겼어요. 「중복 숨기기」를 끄면 볼 수 있어요."}</div>`;
+      return;
+    }
+
+    els.list.innerHTML = rows.map(({ it, dup }, idx) => {
+      const picked = isPicked(it.title);
+      const host = hostOf(it.url);
+      return `<article class="card ${picked ? "picked" : ""} ${dup ? "dup" : ""}">
+        <div class="c-top">
+          <span class="src">${esc(it.source || "피드")}</span>
+          ${dup ? '<span class="badge">중복</span>' : ""}
+          <span class="grow"></span>
+          <button type="button" class="pick" data-act="pick" data-i="${idx}">${picked ? "✓ 선택됨" : "+ 선택"}</button>
+        </div>
+        <h3 class="t">${esc(it.title)}</h3>
+        ${it.summary ? `<p class="d">${esc(it.summary)}</p>` : ""}
+        <div class="c-foot">
+          <div class="dupwhy">${dup ? "노션: " + esc(dup.title) : (host ? esc(host) : "")}</div>
+          ${it.url
+            ? `<a class="open" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>`
+            : ""}
+        </div>
+      </article>`;
+    }).join("");
+
+    const view = rows;
+    els.list.querySelectorAll('[data-act="pick"]').forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const r = view[Number(btn.getAttribute("data-i"))];
+        if (r) togglePick(r.it, r.dup);
+      });
+    });
+  }
+
+  /* ---------- 복사 ---------- */
+  function buildCopyText() {
+    return state.picked.map((p) => {
+      const line = p.url ? `${p.title}\n${p.url}` : p.title;
+      return line;
+    }).join("\n\n");
+  }
+
+  async function copyText(text) {
+    // 1) 표준 클립보드
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) {}
+    // 2) 예전 방식 (execCommand)
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (ok) return true;
+    } catch (e) {}
+    // 3) 직접 선택할 수 있는 상자
+    els.modalText.value = text;
+    els.modalBg.classList.add("show");
+    return false;
+  }
+
+  /* ---------- 이벤트 ---------- */
+  els.tabs.querySelectorAll(".tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      els.tabs.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.cat = btn.getAttribute("data-cat");
+      try { localStorage.setItem(KEY_CAT, state.cat); } catch (e) {}
+      render();
+    });
+  });
+
+  let qTimer = null;
+  els.q.addEventListener("input", () => {
+    state.query = els.q.value;
+    els.search.classList.toggle("has-q", !!state.query);
+    clearTimeout(qTimer);
+    qTimer = setTimeout(render, 120);
+  });
+  els.q.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); els.q.blur(); render(); }
+  });
+  els.clr.addEventListener("click", () => {
+    els.q.value = ""; state.query = ""; els.search.classList.remove("has-q"); render();
+  });
+
+  els.hideDup.addEventListener("change", render);
+  els.reload.addEventListener("click", () => loadData(true));
+
+  els.bClear.addEventListener("click", () => {
+    state.picked = [];
+    savePicks();
+    render();
+  });
+
+  els.bCopy.addEventListener("click", async () => {
+    if (!state.picked.length) return;
+    const text = buildCopyText();
+    const ok = await copyText(text);
+    if (ok) toast(`제목+링크 ${state.picked.length}건 복사 완료`);
+    else toast("상자에서 직접 복사해 주세요");
+  });
+
+  els.modalClose.addEventListener("click", () => els.modalBg.classList.remove("show"));
+  els.modalBg.addEventListener("click", (e) => { if (e.target === els.modalBg) els.modalBg.classList.remove("show"); });
+  els.modalSelect.addEventListener("click", () => {
+    els.modalText.focus();
+    els.modalText.select();
+    try { document.execCommand("copy"); toast("복사했어요"); } catch (e) {}
+  });
+
+  /* ---------- 시작 ---------- */
+  els.tabs.querySelectorAll(".tab").forEach((b) => {
+    b.classList.toggle("active", b.getAttribute("data-cat") === state.cat);
+  });
+  renderBottom();
+  loadData(true);
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
